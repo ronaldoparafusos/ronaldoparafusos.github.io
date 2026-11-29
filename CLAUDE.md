@@ -207,6 +207,12 @@ O dono pediu que isso não aconteça mais.
 - Não começa a menos de 28 px da beirada (o "voltar" do próprio iPhone/Android fica livre), nem em listas que rolam para o lado, banner, campo de texto ou janela aberta. Telas acima de 900 px não usam.
 - `NAVI` (posição no histórico, guardada no `history.state` por `pushState`/`replaceState`) e `html,body{overscroll-behavior-x:none}` (evita voltar duas vezes). Testado com toque simulado. Não remover.
 
+## Excluir produto e marca pelo painel (29/11/2026, pedido do dono)
+
+- O botão "Publicar" dava erro desde 27/11 (a função antiga `build()` montava o index.html antigo). `build()` foi retirada; `pub()` grava direto no Supabase (`art.publish()`). Não voltar.
+- Excluir marca (menu da marca → "Excluir marca", `delBrand`): tira da lista, deixa os produtos dela sem marca (`et`) e guarda o nome em `S.delB` para a marca não voltar pelo `boot.js` nem por lote (merges do `rpLoad` e o gerador respeitam `delB`). Depois tocar em Publicar.
+- Removidos a pedido do dono (29/11): produtos r008260, r008261, r008262, r008263 (marca Lavor) e a marca Lavor (`del`/`delB` no Supabase e no `dados.json`).
+
 ## Nome da loja no masculino (27/11/2026, pedido do dono)
 
 - Escrever sempre **"o Ronaldo Parafusos"**: do, no, pelo, ao Ronaldo Parafusos (nunca "a/da/na/pela Ronaldo Parafusos"), em site, termos, páginas geradas, artes, posts e mensagens. Só a razão social fica "Ronaldo Parafusos Ltda ME".

@@ -130,6 +130,9 @@ def ordem(items):
 
 # ---------- boot.js (o site monta o topo na hora, sem esperar a lista de 4 MB) ----------
 boot = {k: d.get(k) for k in ("s", "cats", "banners", "brands", "f", "v") if d.get(k) is not None}
+_dB = set(d.get("delB") or []) | set(dj.get("delB") or [])
+if "brands" in boot: boot["brands"] = [b for b in boot["brands"] if str(b.get("n", "")).lower() not in _dB]
+boot["delB"] = sorted(_dB)
 boot["ver"] = dj.get("ver") or 0
 boot["faq"] = FAQ
 open("boot.js", "w", encoding="utf-8").write("/* Gerado por ferramentas/paginas_google.py: não editar à mão. Sem preços. */\nwindow.RP_BOOT=" + jdump(boot) + ";\n")

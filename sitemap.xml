@@ -1818,12 +1818,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/marca/lavor/</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://ronaldoparafusos.com.br/marca/resende/</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
@@ -3127,6 +3121,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/escudo-de-polipropileno-pro-safety-led-r000189/</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3138,16 +3133,19 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/lente-retangular-ton10-pro-safety-r000192/</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/lente-retangular-ton12-pro-safety-r000193/</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/lente-retangular-incolor-pro-safety-r000194/</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -4113,6 +4111,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/grampeador-rocama-106-premium-r000387/</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8222,6 +8221,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/parafuso-allen-m6-f000-616-134-000-r001084/</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -21973,6 +21973,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/padron-bd-20-l-r003582/</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -24522,6 +24523,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/mixcopper-alta-temperatura-r004062/</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -26201,6 +26203,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/furadeira-bristol-husqvarna-266-281-288-r004377/</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -27994,6 +27997,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/chave-de-bobes-galvanizado-r004718/</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -31575,6 +31579,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/forno-eletrico-fischer-fit-line-embutir-r005419/</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -31688,6 +31693,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/manilha-reta-leve-galvanizado-5-16-pesada-r005444/</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -41761,7 +41767,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/furadeira-de-impacto-hp1640-1-2-13-mm-760-w-220-v-r007306/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -44707,11 +44713,13 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/coifa-de-ilha-fischer-tradition-line-90-r007839/</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/secadora-de-roupas-fischer-super-ciclo-8-r007840/</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -46920,30 +46928,6 @@
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/junta-universal-1-2-2-3-4-r008259/</loc>
     <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ronaldoparafusos.com.br/produto/caixa-organizadora-45-l-transparente-r008260/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ronaldoparafusos.com.br/produto/caixa-organizadora-95-l-transparente-r008261/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ronaldoparafusos.com.br/produto/biju-r008262/</loc>
-    <lastmod>1970-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ronaldoparafusos.com.br/produto/bandeira-do-brasil-r008263/</loc>
-    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

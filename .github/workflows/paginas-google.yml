@@ -1,6 +1,7 @@
 # (26/11/2026, pedido do dono) Páginas do Google automáticas: todo dia e a cada mudança na lista de produtos,
 # roda ferramentas/paginas_google.py (lê a lista do Supabase) e publica as páginas de produto, categoria, marca, contato,
 # perguntas frequentes, 404, boot.js e llms.txt (27/11/2026).
+# 13/12/2026: a pasta "produtos" (páginas por tipo) faltava no git add e o pull falhava desde 12/12; --autostash por segurança.
 # Só faz commit se alguma página mudou (o sitemap sozinho não conta, porque a data muda todo dia).
 name: Páginas do Google
 on:
@@ -35,9 +36,9 @@ jobs:
           fi
           git config user.name "Páginas do Google (automático)"
           git config user.email "actions@users.noreply.github.com"
-          git add -A produto categoria marca servicos contato perguntas-frequentes boot.js 404.html llms.txt sitemap.xml
+          git add -A produto produtos categoria marca servicos contato perguntas-frequentes boot.js 404.html llms.txt sitemap.xml
           git commit -q -m "Páginas do Google atualizadas automaticamente"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           exit 1
       - name: Avisar Bing e outros buscadores (IndexNow)
         if: always()

@@ -204,6 +204,8 @@ O dono pediu que isso não aconteça mais.
 ## Novidades com entrada grande sem foto (13/12/2026)
 
 - Em 12/12 o Conector mandou 574 produtos do sistema sem foto; eles ocuparam os 500 "mais novos" e a seção Novidades (só com foto, mínimo 4) sumiu. `novSet` agora soma também os 120 mais novos com foto (`NOV_FOTO`). Não tirar.
+- Pedido do dono (13/12): Novidades (seção e página) mostra **só produtos com foto** (`novList` e o filtro `F.nw`); quando um produto novo ganhar foto, entra sozinho. Não mostrar os sem foto.
+- `.contact .egr` com cor verde escura: o `.contact p` deixava "Entrega grátis em Colinas do Tocantins" claro no fundo verde-claro (não dava para ler).
 
 ## Estatísticas do site no painel do servidor (28/11/2026, pedido do dono)
 

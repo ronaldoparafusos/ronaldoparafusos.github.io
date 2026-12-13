@@ -387,7 +387,7 @@ function listItems(){
     if(F.pmin!==""&&(n==null||n<Number(F.pmin)))return false;
     if(F.pmax!==""&&(n==null||n>Number(F.pmax)))return false;
     if(F.rt&&(Number(p.rt)||0)<F.rt)return false;
-    if(F.nw&&!p.nw&&!(typeof isNovo==="function"&&isNovo(p)))return false;
+    if(F.nw&&!p.nw&&!(typeof isNovo==="function"&&p.img&&isNovo(p)))return false;
     if(F.star&&!p.star&&!(typeof ORC==="object"&&ORC[p.id]))return false;
     return true};
   var a=S.prods.map(function(p,i){return{p:p,i:i}}).filter(flt);
@@ -595,7 +595,8 @@ function novSet(){var k=S.prods.length+":"+(S.ver||0)+":"+(window.NOVV||0);if(NO
     /* 13/12/2026: entrada grande de produtos sem foto (sistema da loja) não pode esconder a seção Novidades: os 120 mais novos COM foto também contam como novidade */
     a.filter(function(p){return p.img}).slice(0,NOV_FOTO).forEach(function(p){s[p.id]=1});NOVC={k:k,s:s}}return NOVC.s}
 function isNovo(p){return!!novSet()[p.id]}
-function novList(){return S.prods.filter(isNovo).sort(function(a,b){return((b.img?1:0)-(a.img?1:0))||(pDate(b)-pDate(a))})}
+/* 13/12/2026 (dono): Novidades só com foto; quem ganhar foto depois entra sozinho */
+function novList(){return S.prods.filter(function(p){return p.img&&isNovo(p)}).sort(function(a,b){return pDate(b)-pDate(a)})}
 function novSec(){if(S.s&&S.s.nov==="0")return"";var a=novList().filter(function(p){return p.img});if(a.length<4)return"";
   return'<section class="nvs" style="padding:16px 0"><div class="wrap"><h2 class="sh">Novidades <small>os últimos produtos que chegaram ou foram atualizados</small></h2><div id="nvgrid" class="g4">'+a.slice(0,48).map(pcard).join("")+'</div><p class="frow nvbr2"><button class="btn dark" type="button" id="nvmore" data-act="nvmore">Ver mais novidades</button><a class="btn" href="#novidades">Ver todas as novidades</a></p></div></section>'}
 function novBanners(){if(S.s&&S.s.nov==="0")return[];var a=novList().filter(function(p){return p.img&&String(p.d||"").length>50}),seen={},pick=[];

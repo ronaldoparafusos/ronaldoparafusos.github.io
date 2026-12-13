@@ -140,6 +140,7 @@ O dono pediu que isso não aconteça mais.
 
 - `.github/workflows/paginas-google.yml` roda `ferramentas/paginas_google.py` todo dia (6h17) e a cada push que muda o `index.html` ou o gerador, e publica sozinho as páginas de produto, categoria, marca e contato. Só faz commit se alguma página mudou. Não apagar.
   Rodar o script na mão depois de um lote continua permitido (o workflow não atrapalha), mas já não é obrigatório.
+  13/12/2026: o workflow falhava desde 12/12 porque a pasta `produtos` (páginas por tipo) faltava no `git add`; corrigido (com `--autostash`). Pasta nova gerada pelo script tem que entrar no `git add` do workflow.
 - Página `contato/` (gerada pelo mesmo script): WhatsApp (63) 98451-4163, telefone (63) 3476-1955, e-mail, endereço, horário e redes, com JSON-LD e `contactPoint`, para o Google e a IA do Google mostrarem as formas de contato. Está no sitemap. Se telefone, endereço ou horário mudarem, atualizar no script, no JSON-LD do `index.html` e em `HRS`.
 - O rodapé das páginas geradas tem link para o WhatsApp e para `/contato/`.
 

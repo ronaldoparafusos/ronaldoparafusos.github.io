@@ -28,7 +28,7 @@ O dono pediu que isso não aconteça mais.
    Não reescreva `app.js`/`app.css` num lote.
 3. **Antes do commit, confira** que o `app.js` (o JavaScript do site, desde 27/11/2026) ainda contém:
    `function tvH`, `function catBar`, `function kcContact`, `function waFab`, `function legalFoot`,
-   `function massPage`, `function rpMerge`, `function galEdH`, `function shrinkImg`, `function srDesc`, `function hrsH`, `function featFill`, `function brAuto`, `function novFit`, `function novSet`, `function bnPick`, `function rpFetchSite`, `function bnPicksH`, `function bnSwipe`, `function bnTick`, `function repOpen`, `function avOpen`, `function topLock`, `function bibFoot`, `function bibTick`, `function rpLib` (carregando `/sb-2.119.2.js`), `function pHref`, `function pathRt`, `function qtok`, `function dLoad`, `function faqSec`, `function cEntH`, `function ppInfo`, `function homeLite`, `function qsyn`, `function sgH`, `function bsLog`, `function bsOpen`, `function qDym`, `function qnum`, `function acH`, `function qpop`, `function bsSynH`, `function ofiSec`; o `app.css` contém `/* Rodapé organizado:`, `/* === Cabeçalho: Televendas` e `/* === Ajustes 27/11/2026`; e o `index.html` carrega `/boot.js` e `/app.js`.
+   `function massPage`, `function rpMerge`, `function galEdH`, `function shrinkImg`, `function srDesc`, `function hrsH`, `function featFill`, `function brAuto`, `function novFit`, `function novSet`, `function bnPick`, `function rpFetchSite`, `function bnPicksH`, `function bnSwipe`, `function bnTick`, `function repOpen`, `function avOpen`, `function topLock`, `function bibFoot`, `function bibTick`, `function rpLib` (carregando `/sb-2.119.2.js`), `function pHref`, `function pathRt`, `function qtok`, `function dLoad`, `function faqSec`, `function cEntH`, `function ppInfo`, `function homeLite`, `function qsyn`, `function sgH`, `function bsLog`, `function bsOpen`, `function qDym`, `function qnum`, `function acH`, `function qpop`, `function bsSynH`, `function ofiSec`, `function qws`, `function qctx`, `function qrel`, `function qdfo`; o `app.css` contém `/* Rodapé organizado:`, `/* === Cabeçalho: Televendas` e `/* === Ajustes 27/11/2026`; e o `index.html` carrega `/boot.js` e `/app.js`.
    Se algum sumiu, você partiu de uma cópia antiga: pare e refaça a partir do passo 1.
 4. Rode `git diff --stat` e confira que só mudou o que você pretendia.
 5. Se o `git push` for recusado porque o repositório mudou, baixe de novo e reaplique só a sua mudança.
@@ -190,6 +190,16 @@ O dono pediu que isso não aconteça mais.
 - Sinônimos pelo painel: "Buscas sem resultado" → "Criar sinônimo"/"Novo sinônimo" (`bsSynH`, `bsSynSave`), gravados em `S.s.syn` na tabela `site`; valem na hora.
 - Páginas por tipo de produto `/produtos/<tipo>/` ("Porcas em Colinas do Tocantins", parafusos, brocas, abraçadeiras... 52 páginas, lista `TIPOS_PG` no gerador), ligadas em todas as páginas geradas, no sitemap e no llms.txt. Para criar outra: acrescentar em `TIPOS_PG`.
 - Página inicial tem H1 escondido para leitores e Google (`.sro`).
+
+## Busca 5: entender o que o cliente quis dizer (13/12/2026, pedido do dono)
+
+- Exemplo do dono: "rodinha com parafuso" mostrava só parafusos; agora mostra primeiro os **rodízios com espiga** (pino), depois os outros rodízios e rodas.
+- `qws`: palavra inteira vale mais que pedaço; pedaço no meio de outra palavra ("cadeira" em "abraçadeira", "pneu" em "pneumática") só conta se a palavra não existir inteira em nenhum produto (`qok`/`qdfo`). Erro de digitação e medidas continuam valendo como antes.
+- Masculino/feminino (sextavado = sextavada, palavras de 6+ letras) e diminutivo (`qdim`: rodinha = roda, parafusinho = parafuso).
+- `QFAM`: famílias (rodinha → rodízio, roda; cola = adesivo...). `QCTX` (`qctx`): palavra que muda de sentido conforme o produto (com roda/rodízio: parafuso/pino = espiga, chapa/base = placa, trava = freio; com broca: parede = vídea; com chave: boca = fixa/combinada...).
+- Peso pela raridade (`qdf`): palavra rara ("rodinha") vale mais que palavra comum ("parafuso"); a 1ª palavra vale 1,5x.
+- `QREL` (`qrel`): o que costuma ir junto (roda → pneu, rolamento; parafuso → porca, arruela, com a mesma medida primeiro). A página de busca mostra "Produtos relacionados" quando acha menos de 24; a caixa mostra quando acha menos de 6.
+- Para acrescentar: famílias em `QFAM`, sentidos em `QCTX`, relacionados em `QREL` (sem acento, minúsculo). Não voltar a contar pedaço de palavra como palavra inteira.
 
 ## Estatísticas do site no painel do servidor (28/11/2026, pedido do dono)
 

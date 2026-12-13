@@ -192,8 +192,8 @@ var BST;function bindSearch(){
     var h=acH(t)+sgH(t)+r.slice(0,mx).map(siH).join("");
     if(r2.length)h+='<div class="si sih">'+(r.length?'Também citam “'+esc(q.value.trim())+'” na descrição:':'Nenhum produto com esse nome. Estes citam “'+esc(q.value.trim())+'” na descrição:')+'</div>'+r2.slice(0,Math.max(3,mx-r.length)).map(siH).join("");
     var tot=r.length>=12?r.length:r.length+r2.length;
-    var r3=[];if(!r.length&&!r2.length){QPT=1;r3=S.prods.filter(function(p){return qm(qhx(p),t)});QPT=0;tot=r3.length;if(r3.length)h='<div class="si sih">Não achamos tudo o que você digitou. Veja itens parecidos:</div>'+r3.slice(0,mx).map(siH).join("")}
-    if(r.length+r2.length+r3.length<4){var sh={};r.concat(r2,r3).forEach(function(x){sh[x.id]=1});QPT=2;var r4=S.prods.filter(function(p){return!sh[p.id]&&qm(qhx(p),t)}).map(function(p,i){return{p:p,s:qsc(qhx(p),t),i:i}}).sort(function(a,b){return b.s-a.s||((b.p.img?1:0)-(a.p.img?1:0))||a.i-b.i}).map(function(o){return o.p});QPT=0;
+    var r3=[];if(!r.length&&!r2.length){QPT=1;r3=S.prods.filter(function(p){return qm(qhx(p),t)}).map(function(p,i){return{p:p,s:qsc(qhx(p),t),i:i}}).sort(function(a,b){return b.s-a.s||qpop(b.p)-qpop(a.p)||((b.p.img?1:0)-(a.p.img?1:0))||a.i-b.i}).map(function(o){return o.p});QPT=0;tot=r3.length;if(r3.length)h='<div class="si sih">Não achamos tudo o que você digitou. Veja itens parecidos:</div>'+r3.slice(0,mx).map(siH).join("")}
+    if(r.length+r2.length+r3.length<6){var sh={};r.concat(r2,r3).forEach(function(x){sh[x.id]=1});QPT=2;var r4=S.prods.filter(function(p){return!sh[p.id]&&qm(qhx(p),t)}).map(function(p,i){return{p:p,s:qsc(qhx(p),t),i:i}}).sort(function(a,b){return b.s-a.s||((b.p.img?1:0)-(a.p.img?1:0))||a.i-b.i}).map(function(o){return o.p});QPT=0;r4.forEach(function(x){sh[x.id]=1});r4=r4.concat(qrel(t,sh));
       if(r4.length){h+='<div class="si sih">Produtos relacionados:</div>'+r4.slice(0,6).map(siH).join("");tot=Math.max(tot,r.length+r2.length+r3.length+r4.length)}}
     var dym=qDym(t);if(dym&&!r.length)h='<a class="si sidm" href="#busca" data-dym="'+esc(dym)+'">Você quis dizer: <b>'+esc(dym)+'</b>?</a>'+h;
     stBusca(q.value);if(!r.length&&!r2.length){clearTimeout(BST);BST=setTimeout(function(){bsLog(q.value)},1500)}
@@ -302,7 +302,7 @@ function catIcon(c){if(c.img)return'<span class="ci"><img src="'+esc(rpImg(c.img
 function slug(n){return norm(n).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function brandBySlug(s){return(S.brands||[]).filter(function(b){return slug(b.n)===s})[0]}
 function cnt(n){return n===1?"1 produto":n+" produtos"}
-function qm(x,t,nofz){var c=qprep(x),ts=qtoks(t),k=0;if(!ts.length)return true;ts.forEach(function(w){if(qtok(c,w,!nofz))k++});return QPT===2?k>=1:QPT?k>=Math.max(1,Math.ceil(ts.length/2)):k===ts.length}var LN=48;
+function qm(x,t,nofz){var c=qprep(x),ts=qtoks(t),k=0;if(!ts.length)return true;ts.forEach(function(w){if(qok(c,w,!nofz))k++});return QPT===2?k>=1:QPT?k>=Math.max(1,Math.ceil(ts.length/2)):k===ts.length}var LN=48;
 function rvList(p){return(p.rv||[]).filter(function(r){return r&&Number(r.r)>0})}
 function rvAvg(p){var a=rvList(p);if(!a.length)return 0;return Math.round(a.reduce(function(s,r){return s+Number(r.r)},0)/a.length*10)/10}
 var GREV_DEF="https://search.google.com/local/writereview?placeid=ChIJfRbYfmhZJ5MR5rC_iRDb6g8";
@@ -319,7 +319,7 @@ function rvSend(id){var p=prodById(id);if(!p)return;var m=$("rvmsg");if(!RVS){if
  var nm=(($("rvn")||{}).value||"").trim(),tx=(($("rvt")||{}).value||"").trim();
  var msg="Avaliação de produto\nProduto: "+p.n+(p.code?" (cód. "+p.code+")":"")+"\nNota: "+"★".repeat(RVS)+"☆".repeat(5-RVS)+" ("+RVS+" de 5)"+(nm?"\nNome: "+nm:"")+(tx?"\nComentário: "+tx:"")+"\n"+siteBase()+pHref(p);
  var l=document.createElement("a");l.href="https://wa.me/"+waNum()+"?text="+encodeURIComponent(msg);l.target="_blank";l.rel="noopener";document.body.appendChild(l);l.click();l.remove()}
-function nmH(p){return esc(p.n)+(p.brand?' <b class="pbr">'+esc(p.brand)+'</b>':"")}function listCards(it){var h="",sd=false;it.slice(0,LN).forEach(function(p){if(!sd&&pg==="search"&&typeof SRI==="object"&&SRI&&SRI.sec[p.id]){sd=true;h+='<p class="srdiv">'+(SRI.n?'Também citam “'+esc(term.trim())+'” na descrição ou na ficha técnica:':'Nenhum produto com “'+esc(term.trim())+'” no nome. Estes citam essa palavra na descrição ou na ficha técnica:')+'</p>'}h+=cardH(p)});if(it.length>LN)h+='<p class="frow" style="grid-column:1/-1;text-align:center"><button class="btn" type="button" data-act="lmore">Ver mais produtos ('+(it.length-LN)+')</button></p>';return h}
+function nmH(p){return esc(p.n)+(p.brand?' <b class="pbr">'+esc(p.brand)+'</b>':"")}function listCards(it){var h="",sd=false,sr=false;it.slice(0,LN).forEach(function(p){if(!sr&&pg==="search"&&SRI&&SRI.rel&&SRI.rel[p.id]){sr=sd=true;h+='<p class="srdiv">Produtos relacionados:</p>'}if(!sd&&pg==="search"&&typeof SRI==="object"&&SRI&&SRI.sec[p.id]){sd=true;h+='<p class="srdiv">'+(SRI.n?'Também citam “'+esc(term.trim())+'” na descrição ou na ficha técnica:':'Nenhum produto com “'+esc(term.trim())+'” no nome. Estes citam essa palavra na descrição ou na ficha técnica:')+'</p>'}h+=cardH(p)});if(it.length>LN)h+='<p class="frow" style="grid-column:1/-1;text-align:center"><button class="btn" type="button" data-act="lmore">Ver mais produtos ('+(it.length-LN)+')</button></p>';return h}
 function catForm(fid,ins){
   var its=S.cats.slice();
   if(ins){var ix=its.map(function(c){return c.id}).indexOf(ins.ref);ix=ix<0?its.length:(ins.where==="before"?ix:ix+1);var src=ins.dup?S.cats.filter(function(c){return c.id===ins.dup})[0]:null;its.splice(ix,0,src?{n:src.n+" (cópia)",i:src.i,ic:src.ic,img:src.img||""}:{n:"",i:"🔧",ic:"ferramentas",img:""});LFOCUS=ix}
@@ -402,7 +402,13 @@ function listItems(){
     else if(s==="rt")r=(Number(y.p.rt)||0)-(Number(x.p.rt)||0);
     else if(s==="az")r=norm(x.p.n).localeCompare(norm(y.p.n));
     return r||(x.i-y.i)});
-  if(t){var nPri=a.filter(function(o){return!o.sec}).length;if(nPri>=12)a=a.filter(function(o){return!o.sec});a=a.filter(function(o){return!o.sec}).concat(a.filter(function(o){return o.sec}));SRI={n:nPri,sec:{}};a.forEach(function(o){if(o.sec)SRI.sec[o.p.id]=1})}else SRI=null;
+  if(t){var nPri=a.filter(function(o){return!o.sec}).length;if(nPri>=12)a=a.filter(function(o){return!o.sec});a=a.filter(function(o){return!o.sec}).concat(a.filter(function(o){return o.sec}));SRI={n:nPri,sec:{},rel:{}};a.forEach(function(o){if(o.sec)SRI.sec[o.p.id]=1});
+    /* Busca 5: achou pouco? mostra também os relacionados (mais parecidos primeiro e o que costuma ir junto, QREL) */
+    if(pg==="search"&&a.length<24){var sh={},rl=[];a.forEach(function(o){sh[o.p.id]=1});QPT=pg==="search"&&qtoks(t).length>2?1:2;
+      S.prods.forEach(function(p,i){if(sh[p.id])return;var o={p:p,i:i};if(flt(o)&&!o.sec){sh[p.id]=1;rl.push(o)}});QPT=0;
+      rl.sort(function(x,y){return(y.sc||0)-(x.sc||0)||qpop(y.p)-qpop(x.p)||((y.p.img?1:0)-(x.p.img?1:0))});rl=rl.slice(0,24);
+      qrel(t,sh).forEach(function(p,i){var o={p:p,i:i};if(rl.length<36&&flt(o)&&!o.sec)rl.push(o)});
+      rl.forEach(function(o){SRI.rel[o.p.id]=1});a=a.concat(rl)}}else SRI=null;
   return a.map(function(o){return o.p});
 }
 function listUpd(){
@@ -936,20 +942,48 @@ var QNR={};function qnum(x,w){var r=QNR[w];if(!r){r=QNR[w]=new RegExp("(^|[^\\d,
 function qph(s){return s.replace(/ph/g,"f").replace(/[cs]h/g,"x").replace(/lh/g,"li").replace(/nh/g,"ni").replace(/qu|q/g,"c").replace(/gu(?=[ei])/g,"g").replace(/g(?=[ei])/g,"j").replace(/sc(?=[ei])|c(?=[ei])|ss|z/g,"s").replace(/k/g,"c").replace(/w/g,"v").replace(/y/g,"i").replace(/h/g,"").replace(/l(?![aeiou])/g,"u").replace(/m(?![aeiou\s]|$)/g,"n").replace(/([a-z])\1+/g,"$1")}
 function qhx(p){return norm(p.n+" "+(p.brand||"")+" "+(p.code||"")+" "+(p.bc||"")+" "+(p.ref||""))}
 function qprep(x){var c=QC.get(x);if(!c){if(QC.size>40000)QC.clear();var n=qn(x);c={n:n,p:qph(n),w:null};QC.set(x,c)}return c}
-function qtoks(t){qsyLoad();var s0=" "+qn(norm(t)).replace(/\/(?!\d)|(\D)\//g,"$1 ").replace(/\s+/g," ")+" ";if(typeof QSYP!=="undefined")QSYP.forEach(function(k,i){if(s0.indexOf(" "+k+" ")>=0)s0=s0.replace(" "+k+" "," \u00a7"+i+" ")});var a0=s0.split(" ").filter(Boolean),a=[];a0.forEach(function(w,i){if(/^(mm|cm|m|pol|w|v|kg|g|l|ml|cv|hp|a)$/.test(w)&&a.length&&/^\d[\d,\/]*$/.test(a[a.length-1]))a[a.length-1]+=" "+w;else a.push(w)});var b=a.filter(function(w){return!QSW[w]});return b.length?b:a}
+function qtoks(t){qsyLoad();var ck=QTK.get(t);if(ck&&ck.y===QSYL)return ck.r;var s0=" "+qn(norm(t)).replace(/\/(?!\d)|(\D)\//g,"$1 ").replace(/\s+/g," ")+" ";if(typeof QSYP!=="undefined")QSYP.forEach(function(k,i){if(s0.indexOf(" "+k+" ")>=0)s0=s0.replace(" "+k+" "," \u00a7"+i+" ")});var a0=s0.split(" ").filter(Boolean),a=[];a0.forEach(function(w,i){if(/^(mm|cm|m|pol|w|v|kg|g|l|ml|cv|hp|a)$/.test(w)&&a.length&&/^\d[\d,\/]*$/.test(a[a.length-1]))a[a.length-1]+=" "+w;else a.push(w)});var b=a.filter(function(w){return!QSW[w]}),r=qctx(b.length?b:a);if(QTK.size>300)QTK.clear();QTK.set(t,{y:QSYL,r:r});return r}
+var QTK=new Map(),QDY=[],QDYK={};
+function qctx(ts){var b=function(w){return qdim(w)||w.replace(/s$/,"")};
+  QCTX.forEach(function(g){if(!ts.some(function(w){return g.k.indexOf(w)>=0||g.k.indexOf(b(w))>=0}))return;
+    ts=ts.map(function(w){if(w.charAt(0)==="§"||w.charAt(0)==="¥"||g.k.indexOf(w)>=0||g.k.indexOf(b(w))>=0)return w;var a=g.m[w]||g.m[b(w)];if(!a)return w;
+      var key=w+"|"+a.join(";");if(QDYK[key]===undefined){QDYK[key]=QDY.length;QDY.push({w:w,a:a})}return"¥"+QDYK[key]})});
+  return ts}
 function qlev(a,b,k){var m=a.length,n=b.length,i,j;if(Math.abs(m-n)>k)return k+1;var p=[];for(j=0;j<=n;j++)p[j]=j;for(i=1;i<=m;i++){var c=[i],mn=i;for(j=1;j<=n;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a.charCodeAt(i-1)===b.charCodeAt(j-1)?0:1));if(c[j]<mn)mn=c[j]}if(mn>k)return k+1;p=c}return p[n]}
+/* Busca 5 (13/12/2026, pedido do dono: "achar o que o cliente quis dizer"): palavra inteira vale mais que pedaço de palavra
+   ("cadeira" não acha mais "abraçadeira" na frente), diminutivo (rodinha = roda, parafusinho = parafuso), famílias (QFAM),
+   palavras que mudam de sentido conforme o produto (QCTX: "rodinha com parafuso" = rodízio com espiga), peso pela raridade
+   da palavra (qdf: "rodinha" vale mais que "parafuso", que aparece em mil produtos) e produtos relacionados (QREL). */
+function qal(ch){return(ch>=97&&ch<=122)||(ch>=48&&ch<=57)}
+/* 3 = palavra inteira (ou plural), 2 = começo de palavra ("pneu" em "pneumática"), 1 = pedaço no meio, 0 = não tem */
+function qws(n,w){var i=n.indexOf(w),r=0;while(i>=0){if(!i||!qal(n.charCodeAt(i-1))){var e=i+w.length,rs=n.slice(e,e+3);if(e>=n.length||!qal(n.charCodeAt(e))||/^(s|es)(?![a-z0-9])/.test(rs))return 3;r=2}else if(!r)r=1;i=n.indexOf(w,i+1)}return r}
+function qall(c,a){var p=a.split(" ");for(var j=0;j<p.length;j++)if(!qws(c.n,p[j]))return false;return true}
+function qdim(w){var m=/^([a-z]{2,}?)(z?)inh([oa])s?$/.exec(w);if(!m)return"";var b=m[2]?m[1]:m[1]+m[3];return b.length>=3?b:""}
 function qtok(c,w,fz){
-  if(w.charAt(0)==="\u00a7")return qsyn(c,QSYP[+w.slice(1)]);
+  var f=w.charAt(0),i;
+  if(f==="§")return qsyn(c,QSYP[+w.slice(1)]);
+  if(f==="¥"){var o=QDY[+w.slice(1)];for(i=0;i<o.a.length;i++)if(qall(c,o.a[i]))return 4;return qtok(c,o.w,fz)}
   if(/^\d/.test(w))return qnum(c.n,w)?3:c.n.indexOf(w)>=0?1:0;
-  if(c.n.indexOf(w)>=0)return 3;
-  var v=[w.replace(/oes$|aes$/,"ao"),w.replace(/ns$/,"m"),w.replace(/is$/,"l"),w.replace(/es$/,""),w.replace(/s$/,"")],i;
-  for(i=0;i<v.length;i++)if(v[i]!==w&&v[i].length>2&&c.n.indexOf(v[i])>=0)return 3;
+  var s=qws(c.n,w);if(s===3)return 3;if(s===2&&w.length>=5)return 3;
+  var v=[w.replace(/oes$|aes$/,"ao"),w.replace(/ns$/,"m"),w.replace(/is$/,"l"),w.replace(/es$/,""),w.replace(/s$/,"")];
+  for(i=0;i<v.length;i++)if(v[i]!==w&&v[i].length>2&&qws(c.n,v[i])===3)return 3;
+  if(w.length>=6){var g=w.replace(/s$/,""),g2=/o$/.test(g)?g.slice(0,-1)+"a":/a$/.test(g)?g.slice(0,-1)+"o":"";if(g2&&qws(c.n,g2)===3)return 3}
+  var fm=QFAM[w]||QFAM[w.replace(/s$/,"")];if(fm)for(i=0;i<fm.length;i++)if(qall(c,fm[i]))return i?2:3;
+  var dm=qdim(w);if(dm){if(qws(c.n,dm)===3)return 3;fm=QFAM[dm];if(fm)for(i=0;i<fm.length;i++)if(qall(c,fm[i]))return 2;if(dm.length>=4&&qws(c.n,dm.slice(0,-1))===3)return 2}
+  if(s)return 1;
+  for(i=0;i<v.length;i++)if(v[i]!==w&&v[i].length>3&&c.n.indexOf(v[i])>=0)return 1;
   if(w.length<3||/\d/.test(w))return 0;
-  var pw=qph(w.replace(/s$/,""));if(pw.length>2&&c.p.indexOf(pw)>=0)return 2;
+  var pw=qph(w.replace(/s$/,""));if(pw.length>2&&qws(c.p,pw)>=2)return 2;
   if(fz&&w.length>=4){var k=w.length>=8?2:1;if(!c.w)c.w=c.n.split(/[^a-z0-9]+/).filter(function(x){return x.length>=3});
     for(i=0;i<c.w.length;i++){var x=c.w[i];if(qlev(x,w,k)<=k||(x.length>w.length&&qlev(x.slice(0,w.length),w,1)<=1&&w.length>=5))return 1}}
   return qsyn(c,w)||qsyn(c,w.replace(/s$/,""))}
-function qsc(x,t){var c=qprep(x),ts=qtoks(t),s=0,q=qn(norm(t)).trim();ts.forEach(function(w){s+=qtok(c,w,1)});if(q&&c.n.indexOf(q)>=0)s+=4;var fw=c.n.split(/[^a-z0-9]+/)[0]||"",w0=ts[0]||"";if(w0&&(fw.indexOf(w0)===0||qph(fw)===qph(w0)||(w0.length>=4&&qlev(fw,w0,w0.length>=8?2:1)<=(w0.length>=8?2:1))))s+=2;return s}
+/* Peso da palavra: quanto mais rara no catálogo, mais ela diz o que o cliente quer (guardado por palavra) */
+var QDF=new Map(),QDFK="";
+function qdfo(w){var k=S.prods.length+":"+(S.ver||0);if(k!==QDFK){QDF.clear();QDFK=k}var r=QDF.get(w);if(!r){var n=0,f=0;S.prods.forEach(function(p){var v=qtok(qprep(qhx(p)),w,0);if(v)n++;if(v>=2)f++});r={w:1+Math.log((S.prods.length+1)/(n+1))/Math.LN10,f:f};QDF.set(w,r)}return r}
+function qdf(w){return qdfo(w).w}
+/* Pedaço de palavra ("cadeira" dentro de "abraçadeira") só conta se a palavra não existir inteira em nenhum produto (erro de digitação continua valendo; medidas têm regra própria) */
+function qok(c,w,fz){var v=qtok(c,w,fz);return v>=2||(v===1&&(/^\d/.test(w)||!qdfo(w).f))}
+function qsc(x,t){var c=qprep(x),ts=qtoks(t),s=0,q=qn(norm(t)).trim(),m=ts.length>1;ts.forEach(function(w,i){var v=qtok(c,w,1);if(v)s+=v*(m?qdf(w)*(i?1:1.5):1)});if(q&&c.n.indexOf(q)>=0)s+=4;var fw=c.n.split(/[^a-z0-9]+/)[0]||"",w0=ts[0]||"";if(w0&&(fw.indexOf(w0)===0||qph(fw)===qph(w0)||(w0.length>=4&&qlev(fw,w0,w0.length>=8?2:1)<=(w0.length>=8?2:1))))s+=2;else if(w0&&fw.length>2&&qtok(qprep(fw),w0,0)>=2)s+=m?3:2;return s}
 /* "Clientes também procuram": mesma categoria e marca primeiro, depois a mesma categoria (com foto) e a mesma marca */
 function simOf(p){var id=p.id,ok={};ok[id]=1;function f(fn){return S.prods.filter(function(x){if(ok[x.id]||!fn(x))return false;return true})}
   var a=f(function(x){return p.brand&&x.c===p.c&&x.brand===p.brand&&x.img});a.forEach(function(x){ok[x.id]=1});
@@ -1003,6 +1037,32 @@ silicone:["silicone"],veda:["veda"],aspersor:["aspersor"],gotejador:["gotejador"
 abracadeira:["abracadeira"],nivel:["nivel"],prumo:["prumo"],esquadro:["esquadro"],serrote:["serrote"],martelo:["martelo"],marreta:["marreta"],
 talhadeira:["talhadeira"],ponteiro:["ponteiro"],colher:["colher de pedreiro","colher"],desempenadeira:["desempenadeira"]
 };
+/* Famílias: palavras que o cliente usa para o mesmo produto (vale um pouco menos que a palavra exata) */
+var QFAM={roda:["rodizio"],rodizio:["roda"],rodinha:["rodizio","roda"],carrinho:["carrinho","rodizio"],rolima:["rolamento"],rolemam:["rolamento"],
+reboque:["carretinha","carreta"],carreta:["carretinha"],adesivo:["cola"],cola:["adesivo"],lampada:["lampada","bulbo"],tomada:["tomada","plug"],plugue:["plug"],
+torneira:["torneira","bica"],chuveiro:["chuveiro","ducha"],ducha:["chuveiro","ducha"],trena:["trena","fita metrica"],enxada:["enxada"],cavadeira:["cavadeira"],
+escada:["escada"],cordinha:["corda","cordao"],corda:["corda","cordao"],cordao:["corda","cordao"],fio:["fio","cabo"],cabo:["cabo","fio"],
+cantoneira:["cantoneira","suporte"],suporte:["suporte","mao francesa"],dobradica:["dobradica"],fechadura:["fechadura"],macaco:["macaco"],
+balde:["balde"],bacia:["bacia"],regador:["regador"],vassoura:["vassoura","escova"],rodo:["rodo"],pa:["pa"],picareta:["picareta","picao"],picao:["picareta","picao"],
+alicate:["alicate","torquesa"],serra:["serra","serrote","arco de serra"],estilete:["estilete","canivete"],canivete:["canivete","estilete"]};
+/* Contexto: palavra que muda de sentido conforme o produto. Ex.: "rodinha com parafuso" = rodízio com espiga (pino); "rodinha com chapa" = rodízio com placa */
+var QCTX=[{k:["roda","rodizio","rodinha","rodizios","rodas","rodinhas","carrinho"],m:{parafuso:["espiga","pino"],pino:["espiga","pino"],rosca:["espiga"],espigao:["espiga"],haste:["espiga"],
+  chapa:["placa"],base:["placa"],plaquinha:["placa"],trava:["freio"],travinha:["freio"],breque:["freio"],gira:["giratorio"],giratoria:["giratorio"],virar:["giratorio"],
+  fixa:["fixo"],parada:["fixo"],cadeira:["cadeira","gel","silic"],silicone:["silic","gel"],borracha:["borracha","bor","gel"],nylon:["nylon","pu"],ferro:["ferro"]}},
+ {k:["broca","brocas"],m:{parede:["videa","widea","concreto","sds"],concreto:["videa","widea","concreto","sds"],tijolo:["videa","widea","concreto"],ferro:["aco rapido","hss","metal"],metal:["aco rapido","hss","metal"],madeira:["madeira","chata"]}},
+ {k:["parafuso","parafusos"],m:{madeira:["soberba","madeira","atarraxante"],telha:["telha"],roda:["roda"],chipboard:["chipboard"],drywall:["drywall","gesso"]}},
+ {k:["chave"],m:{boca:["fixa","combinada","boca"],estrela:["estrela","combinada"],roda:["roda"],philips:["phillips"],fenda:["fenda"],cano:["grifo"]}}];
+/* Relacionados: quando a busca acha pouco, mostra também o que costuma ir junto */
+var QREL={roda:["rodizio","pneu","rolamento","rolete","aro","camara"],rodizio:["roda","rolamento"],rodinha:["rodizio","roda","pneu","rolamento","rolete"],pneu:["camara","aro","roda","valvula pneu","remendo pneu","bico encher pneu"],
+camara:["pneu","remendo"],rolamento:["retentor","graxa","extrator"],parafuso:["porca","arruela","bucha"],porca:["parafuso","arruela"],arruela:["parafuso","porca"],
+bucha:["parafuso","broca"],broca:["bucha","furadeira"],prego:["martelo"],lampada:["bocal","soquete"],mangueira:["esguicho","engate","abracadeira"],
+cadeado:["corrente","trinco","ferrolho"],corrente:["cadeado","sabre"],tinta:["rolo","trincha","pincel","thinner"],cimento:["colher de pedreiro","desempenadeira","balde"],
+motosserra:["corrente","sabre","lima","oleo 2 tempos"],rocadeira:["fio nylon","carretel","lamina","oleo 2 tempos"],furadeira:["broca","bucha"],esmerilhadeira:["disco corte","disco desbaste","flap"]};
+function qrel(t,sh){var ts=qtoks(t),ws=[],out=[];ts.forEach(function(w){var o=w.charAt(0)==="¥"?QDY[+w.slice(1)].w:w,d=qdim(o),k=QREL[o]||QREL[o.replace(/s$/,"")]||(d&&QREL[d]);if(k)ws=ws.concat(k)});
+  if(!ws.length)return out;var nu=ts.filter(function(w){return/^\d/.test(w)}),sc=new Map();
+  ws.forEach(function(a,ia){var a0=a.split(" ")[0];S.prods.forEach(function(p){if(sh[p.id])return;var c=qprep(qhx(p));if(!qall(c,a))return;sh[p.id]=1;out.push(p);
+    var s=(c.n.indexOf(a0)===0?40:0)+nu.filter(function(w){return qnum(c.n,w)}).length*20-ia;sc.set(p.id,s)})});
+  return out.sort(function(a,b){return sc.get(b.id)-sc.get(a.id)||qpop(b)-qpop(a)||((b.img?1:0)-(a.img?1:0))})}
 var QSYP=Object.keys(QSY).filter(function(k){return k.indexOf(" ")>0}).sort(function(a,b){return b.length-a.length});
 var QSYL=null;function qsyLoad(){var y=S.s&&S.s.syn;if(y===QSYL)return;QSYL=y;if(y)Object.keys(y).forEach(function(k){var a=norm(k).trim(),b=String(y[k]).split(/[;\n]/).map(function(v){return norm(v).trim()}).filter(Boolean);if(a&&b.length)QSY[a]=b});QSYP=Object.keys(QSY).filter(function(k){return k.indexOf(" ")>0}).sort(function(a,b){return b.length-a.length})}
 function qsyn(c,w){var a=QSY[w];if(!a)return 0;for(var i=0;i<a.length;i++){var p=a[i].split(" "),ok=true;for(var j=0;j<p.length;j++)if(c.n.indexOf(p[j])<0){ok=false;break}if(ok)return 2}return 0}
@@ -1037,7 +1097,7 @@ async function bsSynSave(k,v){S.s=S.s||{};var y=Object.assign({},S.s.syn||{});k=
 var QVC={k:"",w:null},QFB=0;
 function qVocab(){var k=S.prods.length+":"+(S.ver||0);if(QVC.k===k)return QVC.w;var m=new Map();S.prods.forEach(function(p){norm(p.n+" "+(p.brand||"")).split(/[^a-z0-9]+/).forEach(function(w){if(w.length>=4&&!/^\d/.test(w))m.set(w,(m.get(w)||0)+1)})});QVC={k:k,w:m};return m}
 function qDym(t){var V=qVocab(),ws=String(t).trim().split(/\s+/),out=[],mud=false;
-  ws.forEach(function(w){if(w.length<4||/\d/.test(w)||QSW[w]||V.has(w)||V.has(w.replace(/s$/,""))||QSY[w]){out.push(w);return}
+  ws.forEach(function(w){if(w.length<4||/\d/.test(w)||QSW[w]||V.has(w)||V.has(w.replace(/s$/,""))||QSY[w]||QFAM[w]||QREL[w]||(qdim(w)&&V.has(qdim(w)))){out.push(w);return}
     var ok=false;V.forEach(function(n,x){if(!ok&&x.indexOf(w)===0)ok=true});if(ok){out.push(w);return}
     var k=w.length>=7?2:1,best="",bs=1e9,bn=0;V.forEach(function(n,x){if(Math.abs(x.length-w.length)>k)return;var d=qlev(x,w,k);if(d<=k&&(d<bs||(d===bs&&n>bn))){best=x;bs=d;bn=n}});
     if(best){out.push(best);mud=true}else out.push(w)});

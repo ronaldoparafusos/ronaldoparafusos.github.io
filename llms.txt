@@ -12,7 +12,7 @@
 
 ## Páginas principais
 
-- [Catálogo](https://ronaldoparafusos.com.br/): 7947 produtos com foto, marca, código e ficha técnica
+- [Catálogo](https://ronaldoparafusos.com.br/): 8521 produtos com foto, marca, código e ficha técnica
 - [Contato](https://ronaldoparafusos.com.br/contato/)
 - [Perguntas frequentes](https://ronaldoparafusos.com.br/perguntas-frequentes/)
 
@@ -80,6 +80,7 @@
 - [Trenas](https://ronaldoparafusos.com.br/produtos/trenas/)
 - [Furadeiras e parafusadeiras](https://ronaldoparafusos.com.br/produtos/furadeiras/)
 - [Esmerilhadeiras](https://ronaldoparafusos.com.br/produtos/esmerilhadeiras/)
+- [Roçadeiras](https://ronaldoparafusos.com.br/produtos/rocadeiras/)
 - [Motobombas](https://ronaldoparafusos.com.br/produtos/motobombas/)
 - [Sabres para motosserra](https://ronaldoparafusos.com.br/produtos/sabres/)
 - [Carburadores](https://ronaldoparafusos.com.br/produtos/carburadores/)

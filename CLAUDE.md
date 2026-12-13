@@ -201,6 +201,10 @@ O dono pediu que isso não aconteça mais.
 - `QREL` (`qrel`): o que costuma ir junto (roda → pneu, rolamento; parafuso → porca, arruela, com a mesma medida primeiro). A página de busca mostra "Produtos relacionados" quando acha menos de 24; a caixa mostra quando acha menos de 6.
 - Para acrescentar: famílias em `QFAM`, sentidos em `QCTX`, relacionados em `QREL` (sem acento, minúsculo). Não voltar a contar pedaço de palavra como palavra inteira.
 
+## Novidades com entrada grande sem foto (13/12/2026)
+
+- Em 12/12 o Conector mandou 574 produtos do sistema sem foto; eles ocuparam os 500 "mais novos" e a seção Novidades (só com foto, mínimo 4) sumiu. `novSet` agora soma também os 120 mais novos com foto (`NOV_FOTO`). Não tirar.
+
 ## Estatísticas do site no painel do servidor (28/11/2026, pedido do dono)
 
 - `app.js`: `stEv`/`stEnv`/`stVisita`/`stRoute`/`stBusca` + um ouvinte de cliques em links somam contagens anônimas por dia pela RPC `site_registrar`:

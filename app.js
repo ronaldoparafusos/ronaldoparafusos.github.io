@@ -590,8 +590,10 @@ function legalFoot(){return'<div class="lgv" role="note"><p><b>Catálogo digital
 /* === Edição em massa, Mais vendidos dinâmico e Novidades === */
 var NOV_DIAS=30,ORC={},MS=null;
 function pDate(p){return Math.max(Number(p.up)||0,Number(p.ts)||0)}
-var NOV_MAX=500,NOVC={k:"",s:null};
-function novSet(){var k=S.prods.length+":"+(S.ver||0)+":"+(window.NOVV||0);if(NOVC.k!==k||!NOVC.s){var a=S.prods.filter(function(p){return pDate(p)>0}).sort(function(x,y){return pDate(y)-pDate(x)}).slice(0,NOV_MAX),s={};a.forEach(function(p){s[p.id]=1});NOVC={k:k,s:s}}return NOVC.s}
+var NOV_MAX=500,NOV_FOTO=120,NOVC={k:"",s:null};
+function novSet(){var k=S.prods.length+":"+(S.ver||0)+":"+(window.NOVV||0);if(NOVC.k!==k||!NOVC.s){var a=S.prods.filter(function(p){return pDate(p)>0}).sort(function(x,y){return pDate(y)-pDate(x)}),s={};a.slice(0,NOV_MAX).forEach(function(p){s[p.id]=1});
+    /* 13/12/2026: entrada grande de produtos sem foto (sistema da loja) não pode esconder a seção Novidades: os 120 mais novos COM foto também contam como novidade */
+    a.filter(function(p){return p.img}).slice(0,NOV_FOTO).forEach(function(p){s[p.id]=1});NOVC={k:k,s:s}}return NOVC.s}
 function isNovo(p){return!!novSet()[p.id]}
 function novList(){return S.prods.filter(isNovo).sort(function(a,b){return((b.img?1:0)-(a.img?1:0))||(pDate(b)-pDate(a))})}
 function novSec(){if(S.s&&S.s.nov==="0")return"";var a=novList().filter(function(p){return p.img});if(a.length<4)return"";

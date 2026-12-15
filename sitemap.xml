@@ -733,7 +733,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/marca/orca/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -883,7 +883,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/marca/colson/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -979,7 +979,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/marca/belgo-bekaert/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1489,7 +1489,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/marca/carlton/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1921,7 +1921,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/marca/taue/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2017,7 +2017,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/marca/gedore-red/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2149,7 +2149,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/marca/rca/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2328,8 +2328,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/chave-biela-12-mm-r01800012-gedore-red-r000034/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/chave-biela-12-mm-r01800012-r000034/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3216,8 +3216,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/oculos-meia-fume-pro-safety-r000184/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/oculos-meia-fume-r000184/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3263,23 +3263,26 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/lente-retangular-ton10-pro-safety-r000192/</loc>
+    <loc>https://ronaldoparafusos.com.br/produto/lente-retangular-tonalidade-10-para-mascara-de-solda-r000192/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/lente-retangular-ton12-pro-safety-r000193/</loc>
+    <loc>https://ronaldoparafusos.com.br/produto/lente-retangular-tonalidade-12-para-mascara-de-solda-r000193/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/lente-retangular-incolor-pro-safety-r000194/</loc>
+    <loc>https://ronaldoparafusos.com.br/produto/lente-retangular-incolor-para-mascara-de-solda-r000194/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/fluxo-para-solda-em-po-250-g-pro-safety-r000195/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/fluxo-para-solda-em-po-250-g-r000195/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3296,8 +3299,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/porta-eletrodo-500-a-bronze-pro-safety-r000198/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/porta-eletrodo-500-a-em-bronze-r000198/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3308,8 +3311,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/corrente-plastico-elo-6-mm-pro-safety-r000200/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/corrente-plastica-6-mm-r000200/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -4664,13 +4667,13 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-para-poco-n-08-r000435/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-para-poco-n-12-r000436/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -14263,7 +14266,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-nylon-v-2-1-2-para-portao-r002056/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -17772,8 +17775,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/mola-da-embreagem-husqvarna-r002667/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/mola-da-embreagem-r002667/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -20208,8 +20211,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/cabo-de-ligacao-husqvarna-r003087/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/cabo-de-ligacao-r003087/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -20850,8 +20853,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/mola-stihl-r003196/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/mola-referencia-70-40-2220-r003196/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -22021,13 +22024,13 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/pitao-16-x-40-2-2-x-25-mad-sao-raphael-r003405/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/pitao-6-3-x-70-para-bucha-b10-zincada-r003406/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -22519,7 +22522,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/jogo-aneis-pistao-b2t701-codigo-10815260-r003491/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -23082,7 +23085,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/cordoalha-belgo-500-m-7-fios-100-kg-r003595/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -24293,8 +24296,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/porta-escovas-com-escovas-127-220-v-bosch-r003802/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/porta-escovas-com-escovas-127-220-v-r003802/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -24335,8 +24338,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/tampa-de-partida-husqvarna-r003809/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/tampa-de-partida-r003809/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -24468,7 +24471,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-para-tronco-3-16-galvanizada-r003832/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -24695,8 +24698,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/junta-do-cilindro-husqvarna-r003872/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/junta-do-cilindro-r003872/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -24864,13 +24867,13 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-para-portao-2-v-bucha-r003900/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-para-portao-2-1-2-canal-v-com-bucha-r003901/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -25140,7 +25143,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-de-porcelana-para-armacao-rack-72-mm-r003947/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -26104,8 +26107,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/bone-preto-stihl-r004116/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/bone-preto-r004116/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -27040,8 +27043,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/expositor-azul-em-mdf-carlton-r004277/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/expositor-azul-em-mdf-r004277/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -28029,8 +28032,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/cabo-do-acelerador-cabo-bowden-stihl-r004443/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/cabo-do-acelerador-cabo-bowden-r004443/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -29954,8 +29957,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/vara-para-molinete-taue-r004773/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/vara-para-molinete-r004773/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -30291,7 +30294,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/jogo-aneis-std-86-mm-90301182-r004830/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -31095,7 +31098,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/parafusadeira-de-impacto-milwaukee-com-2-baterias-18-v-r004969/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -31706,8 +31709,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/rolete-do-pinhao-325-7-dentes-para-stihl-r005078/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/rolete-do-pinhao-325-7-dentes-r005078/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -31814,8 +31817,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/botao-do-fecho-trava-stihl-r005096/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/botao-do-fecho-trava-r005096/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -31905,7 +31908,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/jogo-aneis-do-pistao-roc-52a-codigo-1981573-r005111/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -32913,19 +32916,19 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-para-poco-n-10-r005301/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-para-poco-n-14-r005302/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-para-poco-n-16-r005303/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -33356,8 +33359,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/pistao-34-mm-stihl-r005376/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/pistao-34-mm-r005376/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -33374,8 +33377,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/porca-tensora-stihl-r005379/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/porca-tensora-r005379/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -34525,7 +34528,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/pitao-15-x-30-2-0-x-18-r005579/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -34656,8 +34659,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/mola-de-recuo-stihl-r005601/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/mola-de-recuo-r005601/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -34668,8 +34671,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/conjunto-de-vedacao-5-16-para-haste-parafix-r005603/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/conjunto-de-vedacao-5-16-para-haste-r005603/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -35832,8 +35835,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/junta-de-vedacao-de-fibra-de-celulose-stihl-r005807/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/junta-de-vedacao-de-fibra-de-celulose-r005807/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -36960,8 +36963,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/mochila-oregon-r006004/</loc>
-    <lastmod>1970-01-01</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/mochila-b-110-r006004/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -37734,8 +37737,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/primer-pu-5-1-kp350-276-sherwin-williams-r006138/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/primer-pu-5-1-kp350-276-r006138/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -39499,7 +39502,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-para-portao-3-v-bucha-r006435/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -39835,7 +39838,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/jogo-aneis-std-68-mm-90300930-r006494/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -41023,7 +41026,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/jogo-aneis-std-10811293-r006696/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -41562,8 +41565,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/martelo-combinado-sds-max-1100-w-5-kg-220-v-dewalt-r006790/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/martelete-combinado-sds-max-1100-w-5-kg-220-v-d25481k-r006790/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -45631,7 +45634,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/chaveta-do-volante-para-stihl-038-380-381-051-066-r007505/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -47692,8 +47695,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/vaselina-spray-300-ml-160-g-car-80-r007859/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/vaselina-spray-300-ml-160-g-r007859/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -48341,7 +48344,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/jogo-de-aneis-do-pistao-para-motor-2-tempos-26-cc-r007967/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -50537,13 +50540,13 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-de-aco-3-75-mm-caixa-aberta-perfil-v-r008373/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-de-aco-3-75-mm-caixa-fechada-perfil-v-r008374/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -50765,7 +50768,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/roldana-2-1-2-v-b5-16-15-mm-r008425/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

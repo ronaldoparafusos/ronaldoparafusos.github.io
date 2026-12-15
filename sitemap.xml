@@ -828,6 +828,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ronaldoparafusos.com.br/marca/weg/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ronaldoparafusos.com.br/marca/delta-plus/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -835,12 +841,6 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/marca/walsywa/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ronaldoparafusos.com.br/marca/weg/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -33026,8 +33026,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/anzol-encastroado-flexivel-4330-4-0-10-cms-r005324/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/anzol-encastoado-flexivel-4330-n-4-0-10-cm-r005324/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -41251,8 +41251,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/tinta-esmalte-sintetico-preto-fosco-w-900ml-weg-r006742/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/tinta-esmalte-sintetico-preto-fosco-900-ml-r006742/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -51271,8 +51271,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ronaldoparafusos.com.br/produto/espacador-8-sle-080-x-3-0-x-3-4-x-6000-mm-r008515/</loc>
-    <lastmod>1970-01-01</lastmod>
+    <loc>https://ronaldoparafusos.com.br/produto/espacador-trelicado-sle-8-cm-x-6-m-r008515/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

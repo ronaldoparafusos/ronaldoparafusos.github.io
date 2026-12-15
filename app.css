@@ -1135,3 +1135,13 @@ html,body{overscroll-behavior-x:none}
 
 /* 13/12/2026: "Entrega grátis" no fundo escuro do contato ficava sem cor (o .contact p deixava o texto claro) */
 .contact .egr{color:#14532d}.contact .egr b{color:#0f3d21}
+
+/* 15/12/2026 (dono): sem o botão amarelo "Ver todas as marcas" (fica só o "Ver todas" pequeno) e Marcas/Categorias compactas, para os produtos aparecerem quase na primeira tela */
+.brands{padding:10px 0 0}.hcats{padding:6px 0 8px}
+.brands .wrap,.hcats .wrap{position:relative}
+.brands .sh,.hcats .sh{margin:0 0 6px;padding-right:104px}
+.brands .rail .rx,.hcats .rail .rx{position:absolute;top:-3px;right:20px;margin:0;padding:3px 10px 3px 8px;font-size:12px;box-shadow:0 1px 0 var(--ic)}
+.brands .rail .rt .bt{height:50px;width:84px;padding:6px}
+.hcats .rail .rt .ct,.hcats .rail .rt .chip{width:84px;height:68px;padding:4px 3px;font-size:11.5px}
+.hcats .rail .rt .ci{width:24px;height:24px;line-height:24px;font-size:18px}
+.brands .rail .rb,.hcats .rail .rb{width:28px;height:28px}

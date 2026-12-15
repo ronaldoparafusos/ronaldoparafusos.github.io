@@ -208,6 +208,14 @@ O dono pediu que isso não aconteça mais.
 - Pedido do dono (13/12): Novidades (seção e página) mostra **só produtos com foto** (`novList` e o filtro `F.nw`); quando um produto novo ganhar foto, entra sozinho. Não mostrar os sem foto.
 - `.contact .egr` com cor verde escura: o `.contact p` deixava "Entrega grátis em Colinas do Tocantins" claro no fundo verde-claro (não dava para ler).
 
+## Marcas e categorias compactas (15/12/2026, pedido do dono)
+
+- Sem o botão amarelo "Ver todas as marcas" (`brHome`); fica só o "Ver todas" pequeno, no canto do título, como nas categorias. Seção de categorias com classe `hcats`; CSS no fim do `app.css` (bloco "15/12/2026"): blocos menores para os produtos aparecerem quase na primeira tela. Não voltar o botão grande.
+
+## Fotos e nomes dos produtos sem foto (15/12/2026, pedido do dono)
+
+- Lotes feitos pela conversa do site: foto conferida do modelo exato (peças iguais que só mudam medida usam a mesma foto), nome por extenso, marca pelo nome, categoria, descrição curta e ficha (`s` = `cmp`, usada no Comparar). Fotos `img/rp-<código>-1/-2.webp` (900 px) e `-p.webp` (400 px). Publicado por `dados.json` (lote, `ver` novo, `up` = agora).
+
 ## Estatísticas do site no painel do servidor (28/11/2026, pedido do dono)
 
 - `app.js`: `stEv`/`stEnv`/`stVisita`/`stRoute`/`stBusca` + um ouvinte de cliques em links somam contagens anônimas por dia pela RPC `site_registrar`:

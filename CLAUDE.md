@@ -215,6 +215,7 @@ O dono pediu que isso não aconteça mais.
 ## Fotos e nomes dos produtos sem foto (15/12/2026, pedido do dono)
 
 - Lotes feitos pela conversa do site: foto conferida do modelo exato (peças iguais que só mudam medida usam a mesma foto), nome por extenso, marca pelo nome, categoria, descrição curta e ficha (`s` = `cmp`, usada no Comparar). Fotos `img/rp-<código>-1/-2.webp` (900 px) e `-p.webp` (400 px). Publicado por `dados.json` (lote, `ver` novo, `up` = agora).
+- Conferência de 15/12/2026: 56 produtos com descrição de outro produto corrigidos (ex.: botão Stihl com texto de calçado, martelete com texto de martelo, anéis de pistão com texto de anel trava) e 586 descrições genéricas ("Item para casa e manutenção.") trocadas por texto de "para que serve", com categoria certa. Produtos ainda sem foto e os que faltam conferir: doc do Projeto "claude/fotos-produtos-pendentes.md".
 - O nome (`n`) **não termina com a marca**: o site já mostra a marca ao lado do título (`nmH`), senão aparece "Brasilux Brasilux". Marca no meio, junto do modelo, pode (ex.: "Bosch GSB 18V-EC").
 
 ## Estatísticas do site no painel do servidor (28/11/2026, pedido do dono)

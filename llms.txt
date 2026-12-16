@@ -12,7 +12,7 @@
 
 ## Páginas principais
 
-- [Catálogo](https://ronaldoparafusos.com.br/): 8521 produtos com foto, marca, código e ficha técnica
+- [Catálogo](https://ronaldoparafusos.com.br/): 8532 produtos com foto, marca, código e ficha técnica
 - [Contato](https://ronaldoparafusos.com.br/contato/)
 - [Perguntas frequentes](https://ronaldoparafusos.com.br/perguntas-frequentes/)
 

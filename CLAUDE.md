@@ -245,6 +245,11 @@ O dono pediu que isso não aconteça mais.
 - Escrever sempre **"o Ronaldo Parafusos"**: do, no, pelo, ao Ronaldo Parafusos (nunca "a/da/na/pela Ronaldo Parafusos"), em site, termos, páginas geradas, artes, posts e mensagens. Só a razão social fica "Ronaldo Parafusos Ltda ME".
 - No que é feito para o dono, usar ícones desenhados (SVG) no lugar de emojis (ex.: carrinho "Quero entrega"/"Vou retirar na loja"). Emojis só dentro do texto da mensagem do WhatsApp.
 
+## Facebook com endereço novo (27/12/2026, pedido do dono)
+
+- A página do Facebook agora é **https://www.facebook.com/ronaldoparafusos.com.br/** (a antiga `RONALDOPARAFUSOS2017` não abre mais; conferido no Meta Business Suite, página id 107960741071125).
+- Trocado no JSON-LD (`sameAs`), `dados.json`, gerador e páginas geradas. `fbNovo()` no `app.js` e o gerador trocam o link antigo se ele ainda estiver salvo no Supabase (`f.fb`). Quando o dono corrigir no painel (Rodapé > Link do Facebook > Publicar), essas trocas continuam inofensivas. Não voltar o link antigo.
+
 ## Nunca apague nem altere sem pedido do dono
 
 `google1c91dc630ad29760.html`, `CNAME`, `sitemap.xml`, `robots.txt`, `termos.html`, `CLAUDE.md`, as tags de SEO do `<head>`

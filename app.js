@@ -1,3 +1,5 @@
+/* 27/12/2026 (dono): a página do Facebook mudou de endereço; o link antigo, se ainda estiver salvo no painel, vira o novo */
+function fbNovo(u){return /facebook\.com\/RONALDOPARAFUSOS2017\/?$/i.test(u||"")?"https://www.facebook.com/ronaldoparafusos.com.br/":u}
 
 var BOOT=window.RP_BOOT||JSON.parse((document.getElementById("data")||{textContent:"{}"}).textContent),S=BOOT,RPL=true,STATIC=(function(){var e=document.getElementById("sm");return e?e.innerHTML:""})(),HTT="Ronaldo Parafusos | Parafusos, ferragens e ferramentas",canEdit=false,edit=false,dirty=false,cat="",term="",art=null,assets=null,view="",bi=0,bt=null,bpause=false,bfil="",pg="",pv="",F=null,fopen=null;
 if(!S.prods)S.prods=[];(function(){var e=document.getElementById("pre");if(e)try{S.prods=JSON.parse(e.textContent)}catch(x){}})();
@@ -212,7 +214,7 @@ function footer(){
   function ci(ic,lbl,val,ed){return'<li'+(ed?' data-ed="'+ed+'"':'')+'><span class="fci">'+ic+'</span><span><small>'+lbl+'</small>'+val+'</span></li>'}
   h+='<div><h4>'+T("fInst")+'</h4><div data-ed="foot:links">'+L.map(function(l){var u=safeUrl(l.u);return u?'<a href="'+esc(u)+'"'+ext(u)+'>'+esc(l.t)+'</a>':'<p>'+esc(l.t)+'</p>'}).join("")+'</div>';
   var so='<a class="ig" href="https://www.instagram.com/'+esc(s.insta)+'/" target="_blank" rel="noopener">'+IC.ig+'Instagram</a>';
-  [["fb","Facebook"],["yt","YouTube"],["tt","TikTok"]].forEach(function(x){var u=safeUrl(f[x[0]]);if(u)so+='<a class="'+x[0]+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+(x[0]==="fb"?IC.fb:"")+x[1]+'</a>'});
+  [["fb","Facebook"],["yt","YouTube"],["tt","TikTok"]].forEach(function(x){var u=safeUrl(x[0]==="fb"?fbNovo(f.fb):f[x[0]]);if(u)so+='<a class="'+x[0]+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+(x[0]==="fb"?IC.fb:"")+x[1]+'</a>'});
   h+='<h4 class="fsub">'+T("fSoc")+'</h4><div class="soc" data-ed="s:insta">'+so+'</div></div>';
   h+='<div><h4>'+T("fAt")+'</h4><ul class="fct">'+(typeof fNums==="function"?fNums().map(function(x){return ci(x.ic,x.l,'<a href="tel:+55'+x.d+'">'+esc(x.t)+'</a><span class="fwa"><a class="fwc" href="tel:+55'+x.d+'">'+IC.tel+'Ligar</a><a class="fwc fww" href="https://wa.me/55'+x.d+'" target="_blank" rel="noopener">'+IC.wa+'WhatsApp</a></span>',"s:phone")}).join(""):"")+(s.email?ci(IC.ml,"E-mail",'<a href="mailto:'+esc(s.email)+'">'+esc(s.email)+'</a>',"s:email"):"")+(f.sac?ci(IC.ml,"SAC",'<a href="mailto:'+esc(f.sac)+'">'+esc(f.sac)+'</a>'):"")+ci('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',"Horário",(typeof hrsH==="function"&&!s.hours)?hrsH():(mapUrl()?'<a class="adrl" href="'+esc(mapUrl())+'" target="_blank" rel="noopener" title="Ver horários e feriados no Google">'+esc(hrs)+'</a><span class="fgh">Ver horários e feriados no Google ›</span>':esc(hrs)),"s:hours")+'</ul></div>';
   h+='<div><h4>Onde estamos</h4><ul class="fct">'+(s.addr?ci(IC.mp,"Endereço",(mapUrl()?'<a class="adrl" href="'+esc(mapUrl())+'" target="_blank" rel="noopener" title="Abrir no mapa">'+esc(s.addr)+'</a>':esc(s.addr)),"s:addr"):"")+'</ul>'+routeBox()+'<p class="fcnpj">'+esc(String(tv("brand")))+(f.cnpj?'<br>CNPJ: '+esc(f.cnpj):'')+'</p></div>';
@@ -1249,7 +1251,7 @@ function cbLink(b){
   if(t==="wa")return waNum()?waHello():"";
   if(t==="tel")return s.phone?tel():"";
   if(t==="ig")return s.insta?"https://www.instagram.com/"+s.insta+"/":"";
-  if(t==="fb")return safeUrl(f.fb);
+  if(t==="fb")return safeUrl(fbNovo(f.fb));
   if(t==="ml")return s.email?"mailto:"+s.email:"";
   if(t==="mp")return mapUrl();
   if(t==="wz")return wazeUrl();

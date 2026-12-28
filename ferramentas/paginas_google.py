@@ -130,6 +130,9 @@ def ordem(items):
 
 # ---------- boot.js (o site monta o topo na hora, sem esperar a lista de 4 MB) ----------
 boot = {k: d.get(k) for k in ("s", "cats", "banners", "brands", "f", "v") if d.get(k) is not None}
+# 27/12/2026 (dono): endereço novo da página do Facebook (o antigo RONALDOPARAFUSOS2017 não abre mais)
+if isinstance(boot.get("f"), dict) and "RONALDOPARAFUSOS2017" in str(boot["f"].get("fb") or "").upper():
+    boot["f"] = dict(boot["f"], fb="https://www.facebook.com/ronaldoparafusos.com.br/")
 _dB = set(d.get("delB") or []) | set(dj.get("delB") or [])
 if "brands" in boot: boot["brands"] = [b for b in boot["brands"] if str(b.get("n", "")).lower() not in _dB]
 boot["delB"] = sorted(_dB)
@@ -284,7 +287,7 @@ LD_C = {"@context": "https://schema.org", "@type": "HardwareStore", "name": "Ron
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:00", "closes": "18:00"},
                                       {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:00", "closes": "12:00"}],
         "hasMap": "https://www.google.com/maps?cid=1146969919196213478",
-        "sameAs": ["https://www.instagram.com/ronaldoparafusos/", "https://www.facebook.com/RONALDOPARAFUSOS2017/", "https://www.google.com/maps?cid=1146969919196213478"]}
+        "sameAs": ["https://www.instagram.com/ronaldoparafusos/", "https://www.facebook.com/ronaldoparafusos.com.br/", "https://www.google.com/maps?cid=1146969919196213478"]}
 MAPA = "https://www.google.com/maps?q=-8.054911,-48.482806&z=17&output=embed"
 main = ('<p class="bcs"><a href="/">Início</a> › Contato</p><h1>Contato do Ronaldo Parafusos</h1>'
         '<p>Respondemos no WhatsApp em 2 a 10 minutos (em horário de atendimento). Entrega grátis em Colinas do Tocantins.</p>'
@@ -294,7 +297,7 @@ main = ('<p class="bcs"><a href="/">Início</a> › Contato</p><h1>Contato do Ro
         '<li><b>Telefone:</b> <a href="tel:+556334761955">(63) 3476-1955</a> (também atende WhatsApp)</li>'
         '<li><b>E-mail:</b> <a href="mailto:ronaldoparafusos@gmail.com">ronaldoparafusos@gmail.com</a></li>'
         '<li><b>Endereço:</b> Av. Pedro Ludovico Teixeira, 2034 - Centro, Colinas do Tocantins (TO), CEP 77761-670 · <a href="https://www.google.com/maps?cid=1146969919196213478">Abrir no Google Maps</a></li>'
-        '<li><b>Instagram:</b> <a href="https://www.instagram.com/ronaldoparafusos/">@ronaldoparafusos</a> · <b>Facebook:</b> <a href="https://www.facebook.com/RONALDOPARAFUSOS2017/">Ronaldo Parafusos</a></li>'
+        '<li><b>Instagram:</b> <a href="https://www.instagram.com/ronaldoparafusos/">@ronaldoparafusos</a> · <b>Facebook:</b> <a href="https://www.facebook.com/ronaldoparafusos.com.br/">Ronaldo Parafusos</a></li>'
         '<li><b>Formas de pagamento:</b> cartão de crédito, cartão de débito, Pix e dinheiro</li>'
         '<li><b>Empresa:</b> Ronaldo Parafusos Ltda ME · CNPJ 28.453.578/0001-12</li></ul>'
         '<h2>Horário de funcionamento</h2><p>Segunda a sexta: 7h às 18h · Sábado: 7h às 12h · Domingo: fechado</p>'

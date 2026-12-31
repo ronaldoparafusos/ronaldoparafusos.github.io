@@ -1714,22 +1714,27 @@ function rpBase(){return String(RPC.url).replace(/\/+$/,"")}
 /* Economia de tráfego do Supabase (11/11/2026): pergunta só a data da última alteração (updated_at, poucos bytes);
    se o aparelho já tem a lista dessa mesma data guardada (Cache do navegador), não baixa os ~4 MB de novo. */
 async function rpFetchSite(sig){
-  var H={headers:{apikey:RPC.key},signal:sig,cache:"no-store"},B=rpBase()+"/rest/v1/site?id=eq.1&select=",k=null,cc=null;
+  var H={headers:{apikey:RPC.key},signal:sig,cache:"no-store"},B=rpBase()+"/rest/v1/site?id=eq.1&select=",k=null,cc=null,pd=null;
+  /* 31/12/2026: 1ª visita (sem lista guardada) baixa a lista junto com a data, sem esperar uma pela outra */
+  if(window.caches){try{if(!(await (await caches.open("rp-site-v1")).keys()).length){pd=fetch(B+"data",H);pd.catch(function(){})}}catch(e){}}
   try{var v=await fetch(B+"updated_at",H);if(v.ok){var vj=await v.json();if(vj&&vj[0]&&vj[0].updated_at)k=B+"data&v="+encodeURIComponent(vj[0].updated_at)}}catch(e){}
   if(k&&window.caches){try{cc=await caches.open("rp-site-v1");var hit=await cc.match(k);if(hit)return await hit.json()}catch(e){cc=null}}
-  var r=await fetch(B+"data",H);
+  var r=await (pd||fetch(B+"data",H));
   if(!r.ok)return null;
   if(k&&cc){try{var r2=r.clone();cc.put(k,r2).then(function(){cc.keys().then(function(ks){ks.forEach(function(q){if(q.url!==k)cc.delete(q)})})}).catch(function(){})}catch(e){}}
   return await r.json();
 }
+var rpDL=null;
 async function rpLoad(){
   if(!rpOn())return null;
   try{
     var c=new AbortController(),tm=setTimeout(function(){c.abort()},7000);
+    /* rpDL: lote novo ainda não gravado no Supabase (BOOT.sbv<BOOT.ver): baixa o dados.json junto, em paralelo */
+    if(BOOT.sbv&&(BOOT.ver||0)>BOOT.sbv&&!rpDL){rpDL=dLoad()}
     var j=await rpFetchSite(c.signal);
     clearTimeout(tm);
     if(!j)return null;
-    if(j&&j[0]&&j[0].data&&j[0].data.prods){var D=j[0].data,B0=BOOT;if((D.ver||0)>=(B0.ver||0)){var hb={};(D.brands||[]).forEach(function(b){hb[String(b.n).toLowerCase()]=b});(B0.brands||[]).forEach(function(b){var lk=String(b.n).toLowerCase(),o=hb[lk];if(!o){if((D.delB||[]).indexOf(lk)<0)(D.brands=D.brands||[]).push(b)}else if(!o.img&&b.img){o.img=b.img}});S=D;return true}var L=await dLoad();if(!L||!L.prods){S=D;return true}var JK=["jj","kjk","ljkl","jkjk","jkujkl","rthjrtj","klhjkl"],nb=(D.brands||[]).filter(function(b){return JK.indexOf(String(b.n))<0}),hv={};nb.forEach(function(b){hv[String(b.n).toLowerCase()]=1});(L.brands||[]).forEach(function(b){var lk=String(b.n).toLowerCase();if(!hv[lk]&&(D.delB||[]).indexOf(lk)<0)nb.push(b);else nb.forEach(function(o){if(String(o.n).toLowerCase()===lk&&!o.img&&b.img)o.img=b.img})});D.prods=(typeof rpMerge==="function")?rpMerge(L.prods,D.prods,L.ver,D.del):L.prods;D.brands=nb;D.ver=L.ver;S=D;return false}
+    if(j&&j[0]&&j[0].data&&j[0].data.prods){var D=j[0].data,B0=BOOT;if((D.ver||0)>=(B0.ver||0)){var hb={};(D.brands||[]).forEach(function(b){hb[String(b.n).toLowerCase()]=b});(B0.brands||[]).forEach(function(b){var lk=String(b.n).toLowerCase(),o=hb[lk];if(!o){if((D.delB||[]).indexOf(lk)<0)(D.brands=D.brands||[]).push(b)}else if(!o.img&&b.img){o.img=b.img}});S=D;return true}var L=await (rpDL||dLoad());if(!L||!L.prods){S=D;return true}var JK=["jj","kjk","ljkl","jkjk","jkujkl","rthjrtj","klhjkl"],nb=(D.brands||[]).filter(function(b){return JK.indexOf(String(b.n))<0}),hv={};nb.forEach(function(b){hv[String(b.n).toLowerCase()]=1});(L.brands||[]).forEach(function(b){var lk=String(b.n).toLowerCase();if(!hv[lk]&&(D.delB||[]).indexOf(lk)<0)nb.push(b);else nb.forEach(function(o){if(String(o.n).toLowerCase()===lk&&!o.img&&b.img)o.img=b.img})});D.prods=(typeof rpMerge==="function")?rpMerge(L.prods,D.prods,L.ver,D.del):L.prods;D.brands=nb;D.ver=L.ver;S=D;return false}
     return false;
   }catch(e){return null}
 }
@@ -1796,7 +1801,7 @@ function finPut(k){if(!k||!window.caches||rpHasSession())return;try{var b=JSON.s
   var FK=FC?await finKey():null;
   if(!(FC&&FK&&FK===FC.k)){
     loaded=await rpLoad();
-    if(loaded===null){var L=await dLoad();if(L&&L.prods)S=L}
+    if(loaded===null){var L=await (rpDL||dLoad());if(L&&L.prods)S=L}
     RPL=false;
     if(loaded!==null&&S.prods&&S.prods.length)finPut(FK||await finKey());
     route();

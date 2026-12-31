@@ -17,11 +17,13 @@ e = html.escape
 
 dj = json.load(open("dados.json", encoding="utf-8"))
 d = dj
+SBV = 0
 try:
     cfg = open("config.js", encoding="utf-8").read()
     u_ = re.search(r'url:\s*"([^"]+)"', cfg).group(1); k_ = re.search(r'key:\s*"([^"]+)"', cfg).group(1)
     rq = urllib.request.Request(u_ + "/rest/v1/site?select=data", headers={"apikey": k_})
     sb = json.loads(urllib.request.urlopen(rq, timeout=90).read())[0]["data"]
+    SBV = sb.get("ver") or 0
     if len(sb.get("prods") or []) > 100:
         if (dj.get("ver") or 0) > (sb.get("ver") or 0):
             # lote novo ainda não gravado no Supabase: produtos do dados.json, mas mantém as edições do painel ("et")
@@ -137,6 +139,8 @@ _dB = set(d.get("delB") or []) | set(dj.get("delB") or [])
 if "brands" in boot: boot["brands"] = [b for b in boot["brands"] if str(b.get("n", "")).lower() not in _dB]
 boot["delB"] = sorted(_dB)
 boot["ver"] = dj.get("ver") or 0
+# 31/12/2026: "ver" do Supabase quando a página foi gerada; se for menor que "ver", o app.js baixa o dados.json junto (em paralelo)
+boot["sbv"] = SBV
 boot["faq"] = FAQ
 open("boot.js", "w", encoding="utf-8").write("/* Gerado por ferramentas/paginas_google.py: não editar à mão. Sem preços. */\nwindow.RP_BOOT=" + jdump(boot) + ";\n")
 

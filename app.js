@@ -51,13 +51,15 @@ function route(){
   if(P!=="/"&&P!=="/index.html"&&(!h||h==="#")){var q=pathRt(P);view=q.v;pg=q.g;pv=q.pv}
   else if(m=/^#p-(.+)$/.exec(h))view=m[1];
   else if(h==="#produtos")pg="all";
-  else if(h==="#busca")pg="search";
+  else if(m=/^#busca(?:=(.*))?$/.exec(h)){pg="search";if(m[1]){try{term=decodeURIComponent(m[1].replace(/\+/g," "))}catch(e){}}}
   else if(h==="#carrinho")pg="cart";else if(h==="#marcas")pg="brands";else if(h==="#edicao-em-massa")pg="mass";else if(h==="#novidades")pg="all";
   else if(m=/^#comparar(?:-(.*))?$/.exec(h)){pg="compare";if(m[1])CMP=m[1].split(",").filter(function(id,i,a){return a.indexOf(id)===i&&prodById(id)}).slice(0,CP_MAX)}
   else if(m=/^#cat-(.+)$/.exec(h)){if(catOf(m[1])){pg="cat";pv=m[1]}}
   else if(m=/^#marca-(.+)$/.exec(h)){var b=brandBySlug(m[1]);if(b){pg="brand";pv=b.n}}
   if(pg==="compare"&&!CMP.length){CPG=null;CPQ="";CPN=20}LN=48;F=newF();if(h==="#novidades")F.nw=true;if(pg==="cat")F.cats=[pv];if(pg==="brand")F.brands=[pv];
   render();try{stRoute()}catch(e){}
+  /* 31/12/2026: a busca fica no endereço (#busca=palavra): recarregar ou compartilhar mantém o resultado */
+  if(pg==="search"&&term.trim()){var nh="#busca="+encodeURIComponent(term.trim()).replace(/%20/g,"+");if(location.hash!==nh)try{history.replaceState(history.state,"",location.pathname+nh)}catch(e){}}
   if(view||pg)toY(0);else if(h.length>1){var t=$(h.slice(1));if(t)t.scrollIntoView()}else toY(HOMEY);
   RT_HOME=!(view||pg)&&h.length<=1;
 }
@@ -906,7 +908,7 @@ function bibTick(){if(typeof BIB==="undefined")return"";var d=Math.floor((Date.n
    Endereços próprios: produto em /produto/<nome>-<id>/, categoria em /categoria/<nome>/, marca em /marca/<nome>/.
    As páginas geradas (ferramentas/paginas_google.py) carregam este mesmo app e mostram o visual completo no mesmo endereço.
    Não voltar para links "#p-..." (o Google ignora o que vem depois do #). */
-var RTH=/^#(p-|cat-|marca-|produtos$|busca$|carrinho$|marcas$|novidades$|edicao-em-massa$|comparar)/;
+var RTH=/^#(p-|cat-|marca-|produtos$|busca(?:$|=)|carrinho$|marcas$|novidades$|edicao-em-massa$|comparar)/;
 function pSlug(p){return slug(String(p.n||"").trim()).slice(0,70).replace(/-+$/,"")||"item"}
 function pHref(p){return"produto/"+pSlug(p)+"-"+slug(String(p.id))+"/"}
 function hrefId(h){h=String(h||"");var m=/-([a-z0-9_]+)\/?$/i.exec(h);return h.indexOf("#p-")===0?h.slice(3):m?(function(id){var p=prodById(id)||S.prods.filter(function(x){return slug(String(x.id))===id})[0];return p?p.id:id})(m[1]):h}
@@ -945,7 +947,9 @@ var QPT=0,QC=new Map(),QSW={x:1,de:1,da:1,do:1,das:1,dos:1,para:1,pra:1,pro:1,co
 function qn(s){return String(s).replace(/(\d)\s*\/\s*(\d)/g,"$1/$2").replace(/\b(\d{1,2})\s*(?:e|-)\s*(\d{1,2}\/\d{1,2})\b/g,"$1,$2").replace(/\b(\d{1,2})[.,\s](\d{1,2})[.,\s](2|4|8|16|32|64)\b(?![.,]\d)/g,function(m,a,b,c){return+b<+c&&+b>0?a+","+b+"/"+c:m}).replace(/(\d)[.,](\d)/g,"$1,$2").replace(/(\d+),0+(?!\d)/g,"$1").replace(/(\d)\s*(?:"|''|”|″|pol(?:egadas?|egada|\.)?)(?![a-z])/g,"$1 pol").replace(/(^|[^a-z0-9])m\s?(\d{1,2}(?:,\d+)?)(?![\d,])(?!\s*(?:mm|cm|m)\b)/g,"$1$2 mm").replace(/(\d)\s*(mm|cm|m|pol|w|v|kg|g|l|ml|cv|hp|a|un|pc|pcs)\b/g,"$1 $2").replace(/(\d) (\d+\/\d+)/g,"$1,$2")}
 var QNR={};function qnum(x,w){var r=QNR[w];if(!r){r=QNR[w]=new RegExp("(^|[^\\d,/])"+w.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&")+"(?![\\d,]|\\/\\d)")}return r.test(x)}
 function qph(s){return s.replace(/ph/g,"f").replace(/[cs]h/g,"x").replace(/lh/g,"li").replace(/nh/g,"ni").replace(/qu|q/g,"c").replace(/gu(?=[ei])/g,"g").replace(/g(?=[ei])/g,"j").replace(/sc(?=[ei])|c(?=[ei])|ss|z/g,"s").replace(/k/g,"c").replace(/w/g,"v").replace(/y/g,"i").replace(/h/g,"").replace(/l(?![aeiou])/g,"u").replace(/m(?![aeiou\s]|$)/g,"n").replace(/([a-z])\1+/g,"$1")}
-function qhx(p){return norm(p.n+" "+(p.brand||"")+" "+(p.code||"")+" "+(p.bc||"")+" "+(p.ref||""))}
+/* 31/12/2026 (velocidade): texto de busca de cada produto guardado (QHX); refaz só se o nome/marca/código mudar */
+var QHX=new WeakMap(),QPW=new Map(),QSQ={t:null,q:""};
+function qhx(p){var r=p.n+" "+(p.brand||"")+" "+(p.code||"")+" "+(p.bc||"")+" "+(p.ref||""),c=QHX.get(p);if(c&&c.r===r)return c.v;var v=norm(r);QHX.set(p,{r:r,v:v});return v}
 function qprep(x){var c=QC.get(x);if(!c){if(QC.size>40000)QC.clear();var n=qn(x);c={n:n,p:qph(n),w:null};QC.set(x,c)}return c}
 function qtoks(t){qsyLoad();var ck=QTK.get(t);if(ck&&ck.y===QSYL)return ck.r;var s0=" "+qn(norm(t)).replace(/\/(?!\d)|(\D)\//g,"$1 ").replace(/\s+/g," ")+" ";if(typeof QSYP!=="undefined")QSYP.forEach(function(k,i){if(s0.indexOf(" "+k+" ")>=0)s0=s0.replace(" "+k+" "," \u00a7"+i+" ")});var a0=s0.split(" ").filter(Boolean),a=[];a0.forEach(function(w,i){if(/^(mm|cm|m|pol|w|v|kg|g|l|ml|cv|hp|a)$/.test(w)&&a.length&&/^\d[\d,\/]*$/.test(a[a.length-1]))a[a.length-1]+=" "+w;else a.push(w)});var b=a.filter(function(w){return!QSW[w]}),r=qctx(b.length?b:a);if(QTK.size>300)QTK.clear();QTK.set(t,{y:QSYL,r:r});return r}
 var QTK=new Map(),QDY=[],QDYK={};
@@ -978,7 +982,7 @@ function qtok(c,w,fz){
   if(s)return 1;
   for(i=0;i<v.length;i++)if(v[i]!==w&&v[i].length>3&&c.n.indexOf(v[i])>=0)return 1;
   if(w.length<3||/\d/.test(w))return 0;
-  var pw=qph(w.replace(/s$/,""));if(pw.length>2&&qws(c.p,pw)>=2)return 2;
+  var pw=QPW.get(w);if(pw===undefined){pw=qph(w.replace(/s$/,""));QPW.set(w,pw)}if(pw.length>2&&qws(c.p,pw)>=2)return 2;
   if(fz&&w.length>=4){var k=w.length>=8?2:1;if(!c.w)c.w=c.n.split(/[^a-z0-9]+/).filter(function(x){return x.length>=3});
     for(i=0;i<c.w.length;i++){var x=c.w[i];if(qlev(x,w,k)<=k||(x.length>w.length&&qlev(x.slice(0,w.length),w,1)<=1&&w.length>=5))return 1}}
   return qsyn(c,w)||qsyn(c,w.replace(/s$/,""))}
@@ -988,7 +992,7 @@ function qdfo(w){var k=S.prods.length+":"+(S.ver||0);if(k!==QDFK){QDF.clear();QD
 function qdf(w){return qdfo(w).w}
 /* Pedaço de palavra ("cadeira" dentro de "abraçadeira") só conta se a palavra não existir inteira em nenhum produto (erro de digitação continua valendo; medidas têm regra própria) */
 function qok(c,w,fz){var v=qtok(c,w,fz);return v>=2||(v===1&&(/^\d/.test(w)||!qdfo(w).f))}
-function qsc(x,t){var c=qprep(x),ts=qtoks(t),s=0,q=qn(norm(t)).trim(),m=ts.length>1;ts.forEach(function(w,i){var v=qtok(c,w,1);if(v)s+=v*(m?qdf(w)*(i?1:1.5):1)});if(q&&c.n.indexOf(q)>=0)s+=4;var fw=c.n.split(/[^a-z0-9]+/)[0]||"",w0=ts[0]||"";if(w0&&(fw.indexOf(w0)===0||qph(fw)===qph(w0)||(w0.length>=4&&qlev(fw,w0,w0.length>=8?2:1)<=(w0.length>=8?2:1))))s+=2;else if(w0&&fw.length>2&&qtok(qprep(fw),w0,0)>=2)s+=m?3:2;return s}
+function qsc(x,t){if(QSQ.t!==t){QSQ.t=t;QSQ.q=qn(norm(t)).trim()}var c=qprep(x),ts=qtoks(t),s=0,q=QSQ.q,m=ts.length>1;ts.forEach(function(w,i){var v=qtok(c,w,1);if(v)s+=v*(m?qdf(w)*(i?1:1.5):1)});if(q&&c.n.indexOf(q)>=0)s+=4;var fw=c.n.split(/[^a-z0-9]+/)[0]||"",w0=ts[0]||"";if(w0&&(fw.indexOf(w0)===0||qph(fw)===qph(w0)||(w0.length>=4&&qlev(fw,w0,w0.length>=8?2:1)<=(w0.length>=8?2:1))))s+=2;else if(w0&&fw.length>2&&qtok(qprep(fw),w0,0)>=2)s+=m?3:2;return s}
 /* "Clientes também procuram": mesma categoria e marca primeiro, depois a mesma categoria (com foto) e a mesma marca */
 function simOf(p){var id=p.id,ok={};ok[id]=1;function f(fn){return S.prods.filter(function(x){if(ok[x.id]||!fn(x))return false;return true})}
   var a=f(function(x){return p.brand&&x.c===p.c&&x.brand===p.brand&&x.img});a.forEach(function(x){ok[x.id]=1});
@@ -1107,7 +1111,7 @@ function qDym(t){var V=qVocab(),ws=String(t).trim().split(/\s+/),out=[],mud=fals
     var k=w.length>=7?2:1,best="",bs=1e9,bn=0;V.forEach(function(n,x){if(Math.abs(x.length-w.length)>k)return;var d=qlev(x,w,k);if(d<=k&&(d<bs||(d===bs&&n>bn))){best=x;bs=d;bn=n}});
     if(best){out.push(best);mud=true}else out.push(w)});
   return mud?out.join(" "):""}
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-dym]");if(!a)return;e.preventDefault();var v=a.getAttribute("data-dym");term=v;var q=$("hq");if(q)q.value=v;var sr=$("sr");if(sr)sr.hidden=true;if(location.hash==="#busca"&&location.pathname==="/")route();else go("#busca")});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-dym]");if(!a)return;e.preventDefault();var v=a.getAttribute("data-dym");term=v;var q=$("hq");if(q)q.value=v;var sr=$("sr");if(sr)sr.hidden=true;if(/^#busca/.test(location.hash)&&location.pathname==="/")route();else go("#busca")});
 /* Mais procurados primeiro (desempate pelos pedidos de orçamento, ORC) */
 function qpop(p){return(typeof ORC==="object"&&ORC&&ORC[p.id])||0}
 /* Sugestões enquanto digita (28/11/2026): "abra" -> "Abraçadeira de nylon", "Abraçadeira rosca sem fim"... tocou, buscou */

@@ -225,6 +225,15 @@ O dono pediu que isso não aconteça mais.
 - `rpLoad` não mexe mais no `S` enquanto carrega (usa `BOOT` e `L`). Não desfazer.
 - Dica: enquanto o `ver` dos lotes for maior que o do Supabase, cada 1ª visita baixa também o `dados.json` (~4,7 MB). Basta o dono entrar logado no site uma vez depois dos lotes (o `rpAdmin` grava a lista juntada no Supabase).
 
+## Endereços antigos, velocidade e busca no endereço (31/12/2026, pedido do dono)
+
+- **Endereços antigos de produto:** quando o nome muda, o endereço `/produto/<nome>-<id>/` muda e o antigo dava 404 no Google (Search Console, 13 páginas).
+  `ferramentas/enderecos_antigos.json` guarda todos os endereços que já existiram; o gerador cria no antigo uma página curta que leva ao atual
+  (canonical + meta refresh 0 + `location.replace`, fora do sitemap). Está no `git add` do workflow. Não apagar o arquivo.
+- **1ª visita mais rápida:** o gerador grava no `boot.js` o `sbv` (ver do Supabase); se `ver` > `sbv`, o `rpLoad` baixa o `dados.json` junto (`rpDL`), e o `rpFetchSite` baixa a lista junto com a data quando o aparelho não tem nada guardado.
+- **Busca mais leve:** texto de cada produto guardado (`QHX`), fonética por palavra (`QPW`) e frase da busca (`QSQ`). Resultados iguais aos de antes (testado).
+- **Busca no endereço:** `#busca=palavra` (recarregar, voltar e compartilhar mantêm a busca). `RTH` aceita `busca=`.
+
 ## Estatísticas do site no painel do servidor (28/11/2026, pedido do dono)
 
 - `app.js`: `stEv`/`stEnv`/`stVisita`/`stRoute`/`stBusca` + um ouvinte de cliques em links somam contagens anônimas por dia pela RPC `site_registrar`:

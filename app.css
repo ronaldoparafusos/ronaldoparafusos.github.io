@@ -1145,3 +1145,6 @@ html,body{overscroll-behavior-x:none}
 .hcats .rail .rt .ct,.hcats .rail .rt .chip{width:84px;height:68px;padding:4px 3px;font-size:11.5px}
 .hcats .rail .rt .ci{width:24px;height:24px;line-height:24px;font-size:18px}
 .brands .rail .rb,.hcats .rail .rb{width:28px;height:28px}
+
+/* 31/12/2026: tela de carregamento da 1ª visita (no lugar da página pela metade) */
+.ldgx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:90px 0;font-weight:600;color:#102257}.ldsp{width:38px;height:38px;border:4px solid #e3e6ee;border-top-color:#ffc20e;border-radius:50%;animation:ldsp .8s linear infinite}@keyframes ldsp{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ldsp{animation:none}}

@@ -37,7 +37,7 @@ function catOf(id){return S.cats.filter(function(c){return c.id===id})[0]}
 function render(){CPC=null;clearInterval(bt);theme();if((pg==="cat"&&!catOf(pv))||(pg==="brand"&&!brandBySlug(slug(pv)))){pg="";pv="";location.hash=""}if(view&&!RPL&&!S.prods.some(function(x){return x.id===view})){view="";if(location.hash.indexOf("#p-")===0)location.hash=""}
   var s=S.s,h='<header class="'+hcl()+'"><div class="wrap"><a class="brand" href="#inicio" data-ed="logo">'+brandLogo()+'</a><div class="sw"><input id="hq" class="hs" data-ed="tx:ph" type="search" autocomplete="off" placeholder="'+T("ph")+'" aria-label="Buscar produtos" value="'+esc(term)+'"><div id="sr" class="sr" hidden></div></div><nav>'+(typeof tvH==="function"?tvH():"")+(canEdit?'<button class="btn dark" type="button" data-act="te">'+(edit?"Sair da edição":"Editar site")+'</button>':'')+cartHd()+'</nav></div>'+(typeof catBar==="function"?catBar():"")+'</header>';
   if(canEdit&&edit)h+='<div class="bar"><div class="wrap"><b>Modo de edição <small style="font-weight:400">· dica: clique com o botão direito em qualquer texto, botão, endereço, produto, categoria ou marca para editar</small></b><button class="btn dark sm" type="button" data-act="np">+ Produto</button><button class="btn sm" type="button" data-act="mass">Edição em massa</button><button class="btn sm" type="button" data-act="bsl">Buscas sem resultado</button><button class="btn sm" type="button" data-act="avl">Avisos de erro<span class="avn">'+(typeof AVN!=="undefined"&&AVN?" ("+AVN+")":"")+'</span></button><button class="btn dark sm" type="button" data-act="ec">Categorias</button><button class="btn dark sm" type="button" data-act="es">Textos e contato</button><button class="btn dark sm" type="button" data-act="ebt">Botões de contato</button><button class="btn dark sm" type="button" data-act="ecm">Mensagem do carrinho</button><button class="btn dark sm" type="button" data-act="eb">Destaques</button><button class="btn dark sm" type="button" data-act="em">Marcas</button><button class="btn dark sm" type="button" data-act="ev">Vídeo e sobre</button><button class="btn dark sm" type="button" data-act="efs">Rodapé</button><button class="btn dark sm" type="button" data-act="efl">Links do rodapé</button><button class="btn dark sm" type="button" data-act="eo">Lojas</button><button class="btn sm" type="button" data-act="pub"'+(dirty?'':' disabled')+'>Publicar alterações</button></div></div>';
-  var top=h;h+='<main id="inicio">'+home();
+  var top=h;if(RPL&&!view&&!pg&&!(S.prods&&S.prods.length)){$("root").innerHTML=top+'<main id="inicio"><div class="wrap"><div class="ldg ldgx"><span class="ldsp"></span>Carregando produtos…</div></div></main>';bindSearch();return}h+='<main id="inicio">'+home();
   h+=videoSec();h+=faqSec();h+=contactSec()+'</main>'+footer()+'';
   if(view)h=top+'<main id="inicio">'+(prodById(view)?prodPage(view):'<div class="wrap"><p class="ldg">Carregando produto…</p></div>')+'</main>'+footer()+'';else if(pg)h=top+'<main id="inicio">'+(pg==="static"?'<div class="wrap"><div class="stc stin">'+STATIC+'</div></div><div class="stp2"><div class="wrap"><h2 class="sh">Conheça nossos produtos</h2></div>'+homeLite()+'</div>':pg==="compare"?compPage():pg==="cart"?cartPage():pg==="brands"?brandsPage():(pg==="mass"&&canEdit&&typeof massPage==="function")?massPage():listPage())+'</main>'+footer()+'';rTitle();$("root").innerHTML=h+'<div id="cptw">'+cpTrayH()+'</div>'+(typeof waFab==="function"?waFab():"");cpSync();if(pg==="cart")cLive();bindSearch();railInit();if(pg==="mass"&&canEdit&&typeof massBind==="function")massBind();if(view||pg)return;
   startBn();
@@ -1729,7 +1729,7 @@ async function rpLoad(){
     var j=await rpFetchSite(c.signal);
     clearTimeout(tm);
     if(!j)return null;
-    if(j&&j[0]&&j[0].data&&j[0].data.prods){var D=j[0].data;if((D.ver||0)>=(S.ver||0)){var hb={};(D.brands||[]).forEach(function(b){hb[String(b.n).toLowerCase()]=b});(S.brands||[]).forEach(function(b){var lk=String(b.n).toLowerCase(),o=hb[lk];if(!o){if((D.delB||[]).indexOf(lk)<0)(D.brands=D.brands||[]).push(b)}else if(!o.img&&b.img){o.img=b.img}});S=D;return true}var L=await dLoad();if(!L||!L.prods){S=D;return true}S=L;var JK=["jj","kjk","ljkl","jkjk","jkujkl","rthjrtj","klhjkl"],nb=(D.brands||[]).filter(function(b){return JK.indexOf(String(b.n))<0}),hv={};nb.forEach(function(b){hv[String(b.n).toLowerCase()]=1});(S.brands||[]).forEach(function(b){var lk=String(b.n).toLowerCase();if(!hv[lk]&&(D.delB||[]).indexOf(lk)<0)nb.push(b);else nb.forEach(function(o){if(String(o.n).toLowerCase()===lk&&!o.img&&b.img)o.img=b.img})});D.prods=(typeof rpMerge==="function")?rpMerge(S.prods,D.prods,S.ver,D.del):S.prods;D.brands=nb;D.ver=S.ver;S=D;return false}
+    if(j&&j[0]&&j[0].data&&j[0].data.prods){var D=j[0].data,B0=BOOT;if((D.ver||0)>=(B0.ver||0)){var hb={};(D.brands||[]).forEach(function(b){hb[String(b.n).toLowerCase()]=b});(B0.brands||[]).forEach(function(b){var lk=String(b.n).toLowerCase(),o=hb[lk];if(!o){if((D.delB||[]).indexOf(lk)<0)(D.brands=D.brands||[]).push(b)}else if(!o.img&&b.img){o.img=b.img}});S=D;return true}var L=await dLoad();if(!L||!L.prods){S=D;return true}var JK=["jj","kjk","ljkl","jkjk","jkujkl","rthjrtj","klhjkl"],nb=(D.brands||[]).filter(function(b){return JK.indexOf(String(b.n))<0}),hv={};nb.forEach(function(b){hv[String(b.n).toLowerCase()]=1});(L.brands||[]).forEach(function(b){var lk=String(b.n).toLowerCase();if(!hv[lk]&&(D.delB||[]).indexOf(lk)<0)nb.push(b);else nb.forEach(function(o){if(String(o.n).toLowerCase()===lk&&!o.img&&b.img)o.img=b.img})});D.prods=(typeof rpMerge==="function")?rpMerge(L.prods,D.prods,L.ver,D.del):L.prods;D.brands=nb;D.ver=L.ver;S=D;return false}
     return false;
   }catch(e){return null}
 }
@@ -1783,12 +1783,24 @@ function topLock(){var until=Date.now()+4000,u=false,ev=["touchstart","wheel","k
   addEventListener("scroll",fix,{passive:true});addEventListener("load",function(){topLock.renew();setTimeout(fix,60);setTimeout(fix,400)});addEventListener("pageshow",fix)}
 topLock();
 cLoad();window.addEventListener("hashchange",route);window.addEventListener("popstate",route);
+/* Abertura rápida (31/12/2026, pedido do dono): o site abria uma tela incompleta (sem marcas e categorias) e, 1 a 3 s depois, trocava pela página certa.
+   Agora a lista final fica guardada no aparelho (CacheStorage "rp-final-v1", chave = updated_at do Supabase + ver do boot): na 2ª visita em diante a página
+   certa aparece na hora e só baixa de novo se algo mudou. Na 1ª visita aparece "Carregando produtos…" (sem página pela metade). finGet/finPut. Não remover. */
+async function finGet(){if(!window.caches||!rpOn()||rpHasSession())return null;try{var c=await caches.open("rp-final-v1"),ks=await c.keys();if(!ks.length)return null;var r=await c.match(ks[0]);var j=await r.json();if(j&&j.prods&&j.prods.length)return{k:ks[0].url,d:j}}catch(e){}return null}
+async function finKey(){try{var r=await fetch(rpBase()+"/rest/v1/site?id=eq.1&select=updated_at",{headers:{apikey:RPC.key},cache:"no-store"});if(r.ok){var j=await r.json();if(j&&j[0]&&j[0].updated_at)return location.origin+"/__rpfinal?v="+encodeURIComponent(j[0].updated_at+"|"+(BOOT.ver||0))}}catch(e){}return null}
+function finPut(k){if(!k||!window.caches||rpHasSession())return;try{var b=JSON.stringify(S);caches.open("rp-final-v1").then(function(c){return c.put(k,new Response(b,{headers:{"Content-Type":"application/json"}})).then(function(){return c.keys()}).then(function(ks){ks.forEach(function(q){if(q.url!==k)c.delete(q)})})}).catch(function(){})}catch(e){}}
 (async function(){
+  var FC=await finGet(),loaded;
+  if(FC){S=FC.d;RPL=false}
   route();
-  var loaded=await rpLoad();
-  if(loaded===null){var L=await dLoad();if(L&&L.prods)S=L}
-  RPL=false;
-  route();
+  var FK=FC?await finKey():null;
+  if(!(FC&&FK&&FK===FC.k)){
+    loaded=await rpLoad();
+    if(loaded===null){var L=await dLoad();if(L&&L.prods)S=L}
+    RPL=false;
+    if(loaded!==null&&S.prods&&S.prods.length)finPut(FK||await finKey());
+    route();
+  }
   if(!location.hash||location.hash==="#"||location.hash==="#inicio")toY(0);if(topLock.renew)topLock.renew();
   if(typeof orcLoad==="function")orcLoad();
   if(window.claude){

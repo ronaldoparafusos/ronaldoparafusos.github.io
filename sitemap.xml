@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ronaldoparafusos.com.br/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -493,7 +493,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/categoria/casa-e-manutencao/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -601,7 +601,7 @@
   </url>
   <url>
     <loc>https://ronaldoparafusos.com.br/marca/bosch/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -794,6 +794,12 @@
   <url>
     <loc>https://ronaldoparafusos.com.br/marca/brasilux/</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/marca/blumenau/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1016,12 +1022,6 @@
   <url>
     <loc>https://ronaldoparafusos.com.br/marca/gerdau/</loc>
     <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ronaldoparafusos.com.br/marca/blumenau/</loc>
-    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -53619,6 +53619,102 @@
   <url>
     <loc>https://ronaldoparafusos.com.br/produto/manta-liq-branca-1-2kg-sache-r009114/</loc>
     <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/chave-de-pinos-1394-1619p08927000-bosch-r009115/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/arandela-led-clara-alum-500mm-10w-bivolt-3000k-preto-121030-01-base-ic-r009116/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/painel-led-play-emb-quad-18w-100-240v-4-100k-branco-83544104-base-icms-r009117/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/arandela-flip-alum-2-aletas-2-fachos-1xg9-c-defletor-60w-bivolt-preto-r009118/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/spot-led-slim-emb-quad-6w-bivolt-3-000k-branco-80263004-r009119/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/spot-led-slim-emb-quad-3w-bivolt-3-000k-branco-80223004-r009120/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/painel-led-play-emb-quad-24w-100-240v-4-100k-branco-83644104-base-icms-r009121/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/perfil-sobrepor-aluminio-17x16mm-3m-s-mola-branco-fosco-411730-11-r009122/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/fita-led-direta-20w-m-240-leds-ip65-220v-3-000k-50m-41523050-r009123/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/emenda-perfil-sobrepor-17x16mm-teto-parede-branco-fosco-092970-11-r009124/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/kit-10-cabos-de-instalacao-p-fitas-de-led-12mm-15514099-r009125/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/spot-clean-recuado-emb-quad-pc-1xe27-par30-max-50w-preto-55330001-r009126/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/lamp-led-par30-e27-9-8w-950lm-127v-220v-3-000k-01981013-r009127/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/lamp-g9-led-220v-2-5w-2-400k-0322220-r009128/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/lamp-e27-4w-bivolt-pera-st64x142mm-filam-led-2-400k-0326000-base-icms-r009129/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ronaldoparafusos.com.br/produto/perfil-sobrepor-aluminio-23x23mm-3m-s-mola-preto-412330-01-r009130/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -231,6 +231,13 @@ for bn, it in sorted(bc.items(), key=lambda x: -len(x[1])):
 
 
 # ---------- páginas de produto ----------
+# Endereços antigos (31/12/2026): quando o nome do produto muda, o endereço muda e o antigo dava 404 no Google.
+# Guardamos todos os endereços que já existiram (ferramentas/enderecos_antigos.json) e o antigo vira um
+# redirecionamento para o endereço atual (meta refresh 0 + canonical, que o Google trata como redirecionamento permanente).
+try: ANTIGOS = set(json.load(open("ferramentas/enderecos_antigos.json", encoding="utf-8")))
+except Exception: ANTIGOS = set()
+for old in os.listdir("produto") if os.path.isdir("produto") else []:
+    if os.path.isdir(os.path.join("produto", old)): ANTIGOS.add("produto/" + old)
 for old in os.listdir("produto") if os.path.isdir("produto") else []:
     pth = os.path.join("produto", old)
     if os.path.isdir(pth): shutil.rmtree(pth)
@@ -272,6 +279,23 @@ for p in sorted(prods, key=lambda x: x["id"]):
             + nav_html())
     write(path, shell(path, t + " | Ronaldo Parafusos", meta, main, lds, absu(big) if big else None, [safe(p)]))
     purls.append((url, pdate(p)))
+atuais = {ppath(p): p for p in prods}
+por_id = {slug(str(p["id"])): ppath(p) for p in prods}
+nred = 0
+for a in sorted(ANTIGOS):
+    if a in atuais or not re.fullmatch(r"produto/[a-z0-9-]+", a): continue
+    pid = a.rsplit("-", 1)[-1]; dest = por_id.get(pid)
+    if not dest or os.path.exists(a): continue
+    u = f"{SITE}/{dest}/"
+    os.makedirs(a, exist_ok=True)
+    open(f"{a}/index.html", "w", encoding="utf-8").write(
+        f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Ronaldo Parafusos</title>'
+        f'<link rel="canonical" href="{e(u)}"><meta http-equiv="refresh" content="0;url={e(u)}">'
+        f'<script>location.replace({json.dumps(u)})</script></head><body><a href="{e(u)}">Abrir o produto</a></body></html>')
+    nred += 1
+ANTIGOS |= set(atuais)
+json.dump(sorted(ANTIGOS), open("ferramentas/enderecos_antigos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+print(nred, "endereços antigos de produto redirecionando para o atual")
 print(len(purls), "páginas de produto,", len(lists), "categorias/marcas")
 
 # ---------- contato ----------

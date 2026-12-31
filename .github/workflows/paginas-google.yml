@@ -36,7 +36,7 @@ jobs:
           fi
           git config user.name "Páginas do Google (automático)"
           git config user.email "actions@users.noreply.github.com"
-          git add -A produto produtos categoria marca servicos contato perguntas-frequentes boot.js 404.html llms.txt sitemap.xml
+          git add -A ferramentas/enderecos_antigos.json produto produtos categoria marca servicos contato perguntas-frequentes boot.js 404.html llms.txt sitemap.xml
           git commit -q -m "Páginas do Google atualizadas automaticamente"
           for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           exit 1
